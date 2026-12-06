@@ -371,6 +371,47 @@ function CinemaCarousel({ photos, accent }: { photos: string[]; accent: string }
   );
 }
 
+function MemoryDome({ photos, accent }: { photos: string[]; accent: string }) {
+  // A ring of tiles sitting on an implied hemisphere: widest at the middle,
+  // shrinking toward the top edge, with the largest tile nearest the viewer.
+  const ring = [
+    { left: "50%", top: "8%", scale: 0.5, opacity: 0.5 },
+    { left: "18%", top: "30%", scale: 0.7, opacity: 0.7 },
+    { left: "82%", top: "30%", scale: 0.7, opacity: 0.7 },
+    { left: "8%", top: "60%", scale: 0.85, opacity: 0.85 },
+    { left: "92%", top: "60%", scale: 0.85, opacity: 0.85 },
+  ];
+  return (
+    <div className="absolute inset-0">
+      <span
+        className="absolute left-1/2 top-[56%] h-[96%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border"
+        style={{ borderColor: `${accent}2e` }}
+      />
+      <span
+        className="absolute left-1/2 top-[52%] h-[64%] w-[104%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border"
+        style={{ borderColor: `${accent}44` }}
+      />
+      {ring.map((item, index) => (
+        <Photo
+          key={index}
+          src={photos[index % Math.max(photos.length, 1)] ?? ""}
+          className="absolute aspect-square w-[24%] rounded-[5px] border border-white/20 shadow-[0_10px_22px_rgba(0,0,0,0.5)]"
+          style={{
+            left: item.left,
+            top: item.top,
+            opacity: item.opacity,
+            transform: `translate(-50%,-50%) scale(${item.scale})`,
+          }}
+        />
+      ))}
+      <Photo
+        src={photos[0] ?? ""}
+        className="absolute left-1/2 top-[54%] aspect-square w-[38%] -translate-x-1/2 -translate-y-1/2 rounded-md border border-white/25 shadow-[0_18px_40px_rgba(0,0,0,0.6)]"
+      />
+    </div>
+  );
+}
+
 const ART: Record<MemoryRigId, (props: { photos: string[]; accent: string }) => ReactNode> = {
   "3d-polaroid-clothesline": PolaroidClothesline,
   "3d-vinyl-turntable": VinylTurntable,
@@ -382,6 +423,7 @@ const ART: Record<MemoryRigId, (props: { photos: string[]; accent: string }) => 
   "3d-candle-sanctuary": CandleSanctuary,
   "3d-orbit-rings": OrbitRings,
   "3d-cinema-carousel": CinemaCarousel,
+  "3d-memory-dome": MemoryDome,
 };
 
 export function MemoryCardArt({

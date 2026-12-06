@@ -10,11 +10,11 @@ import {
 import { OCCASIONS } from "@/lib/catalog/occasions";
 
 describe("3D memory reel catalog", () => {
-  it("ships 150 unique rig × atmosphere templates", () => {
+  it("ships 165 unique rig × atmosphere templates", () => {
     const ids = MEMORY_TEMPLATES.map((template) => template.id);
-    expect(ids).toHaveLength(150);
-    expect(new Set(ids).size).toBe(150);
-    expect(new Set(MEMORY_TEMPLATES.map((template) => template.rig)).size).toBe(10);
+    expect(ids).toHaveLength(165);
+    expect(new Set(ids).size).toBe(165);
+    expect(new Set(MEMORY_TEMPLATES.map((template) => template.rig)).size).toBe(11);
     expect(new Set(MEMORY_TEMPLATES.map((template) => template.preset)).size).toBe(15);
     for (const template of MEMORY_TEMPLATES) {
       expect(getMemoryTemplate(template.id)?.name).toBe(template.name);

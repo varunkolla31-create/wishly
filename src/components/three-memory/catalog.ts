@@ -8,7 +8,8 @@ export type MemoryRigId =
   | "3d-scrapbook-flipbook"
   | "3d-candle-sanctuary"
   | "3d-orbit-rings"
-  | "3d-cinema-carousel";
+  | "3d-cinema-carousel"
+  | "3d-memory-dome";
 
 export type AtmosphereId =
   | "classic"
@@ -211,6 +212,30 @@ const MEMORY_RIGS: MemoryRig[] = [
     ],
     tone: "fun",
     samplePhotos: samples(1, 3, 5, 7, 9, 11),
+  },
+  {
+    id: "3d-memory-dome",
+    name: "3D Memory Dome",
+    tagline: "Step inside a dome of your own memories.",
+    description:
+      "Photos ring the inside of a glowing dome, rising from the horizon to the zenith. Drag to spin and tilt the whole room; time drifts it slowly on its own.",
+    categories: [
+      "birthday",
+      "graduation",
+      "new-year",
+      "love-valentine",
+      "anniversary",
+      "wedding-engagement",
+      "baby-shower-newborn",
+      "diwali",
+      "pongal",
+      "eid",
+      "christmas",
+      "holi",
+      "just-because",
+    ],
+    tone: "fun",
+    samplePhotos: samples(0, 2, 4, 6, 8, 10, 1, 3),
   },
 ];
 

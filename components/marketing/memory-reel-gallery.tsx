@@ -18,7 +18,7 @@ export function MemoryReelGallery() {
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-          10 scenes × 15 moods · your photos, live
+          11 scenes × 15 moods · your photos, live
         </p>
         <p className="text-xs text-ink-muted">
           {shown.length} of {MEMORY_TEMPLATES.length}

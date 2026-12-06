@@ -44,7 +44,7 @@ describe("3D reels navigation", () => {
   it("keeps /templates as the single catalog + workbench surface", async () => {
     const page = await readSource("app/(marketing)/templates/page.tsx");
     expect(page).toContain("ReelsTabs");
-    expect(page).toContain("10 scenes × 15 moods");
+    expect(page).toContain("11 scenes × 15 moods");
   });
 
   it("does not link the bare /studio index anywhere in the app", async () => {

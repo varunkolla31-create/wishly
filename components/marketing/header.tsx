@@ -10,9 +10,15 @@ const NAV_LINKS = [
   { href: "/pricing", label: "Pricing" },
 ];
 
+/*
+ * Near-opaque so vivid 3D reel cards never bleed through while scrolling
+ * (e.g. /create step 4). z-40 sits above the sticky reels bar (z-30) and below
+ * the mobile drawer (z-50). The hairline keeps the edge clean in both themes
+ * without a heavy shadow.
+ */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/80 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/70">
+    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
         <Logo className="shrink-0" />
 

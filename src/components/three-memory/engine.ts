@@ -1420,6 +1420,157 @@ function drawCinemaCarousel(
   );
 }
 
+/**
+ * Memory Dome: photos arranged across the inside of a hemisphere, seen from
+ * the centre. Time and drag rotate the dome around the vertical axis; drag
+ * also tilts it. Tiles grow and brighten as they come toward the camera and
+ * fade into fog at the horizon, so the scene reads as depth rather than a flat
+ * grid. Photos keep their colour — no grayscale — per Wishly's photo-first rule.
+ */
+function drawMemoryDome(
+  context: CanvasRenderingContext2D,
+  input: MemoryReelInput,
+  images: HTMLImageElement[],
+  progress: number,
+  view: MemoryView,
+  fonts: ReelFonts,
+) {
+  const background = context.createRadialGradient(
+    REEL_WIDTH / 2,
+    760,
+    70,
+    REEL_WIDTH / 2,
+    920,
+    1320,
+  );
+  background.addColorStop(0, "#171226");
+  background.addColorStop(0.55, "#0B0912");
+  background.addColorStop(1, "#040307");
+  context.fillStyle = background;
+  context.fillRect(0, 0, REEL_WIDTH, REEL_HEIGHT);
+
+  // Warm pool of light low in the dome, like light entering from the horizon.
+  const glow = context.createRadialGradient(
+    REEL_WIDTH / 2,
+    1040,
+    40,
+    REEL_WIDTH / 2,
+    1040,
+    900,
+  );
+  glow.addColorStop(0, "rgba(214,194,131,0.16)");
+  glow.addColorStop(1, "rgba(214,194,131,0)");
+  context.fillStyle = glow;
+  context.fillRect(0, 0, REEL_WIDTH, REEL_HEIGHT);
+
+  const radius = 980;
+  const centerX = REEL_WIDTH / 2;
+  const centerY = 1180;
+  const fov = radius * 1.9;
+  const yaw = progress * Math.PI * 1.05 + (view.orbit ?? 0);
+  const pitch = clamp(view.zoom ?? 0, -0.7, 0.7) * 0.5 - 0.14;
+  const cosPitch = Math.cos(pitch);
+  const sinPitch = Math.sin(pitch);
+
+  const rings = 6;
+  const pool = images.length > 0 ? images : [undefined];
+  const baseTiles = Math.min(7, Math.max(4, Math.ceil(pool.length * 0.8)));
+
+  type Tile = {
+    image: HTMLImageElement | undefined;
+    sx: number;
+    sy: number;
+    size: number;
+    depth: number;
+  };
+  const tiles: Tile[] = [];
+  let tileIndex = 0;
+
+  for (let ring = 0; ring < rings; ring += 1) {
+    // From near the zenith down to just above the horizon.
+    const theta = ((ring + 0.6) / rings) * (Math.PI / 2) * 0.94;
+    const sinTheta = Math.sin(theta);
+    const cosTheta = Math.cos(theta);
+    const count = baseTiles + ring;
+    const stagger = ring * 0.55;
+
+    for (let index = 0; index < count; index += 1) {
+      const phi = stagger + (index / count) * Math.PI * 2 + yaw;
+      const x3 = radius * sinTheta * Math.sin(phi);
+      const y3 = radius * cosTheta;
+      const z3 = radius * sinTheta * Math.cos(phi);
+
+      // Tilt the dome toward the viewer around the X axis.
+      const y2 = y3 * cosPitch - z3 * sinPitch;
+      const z2 = y3 * sinPitch + z3 * cosPitch;
+
+      const scale = fov / Math.max(1, fov - z2);
+      const depth = clamp((z2 + radius) / (radius * 2));
+
+      tiles.push({
+        image: pool[tileIndex % pool.length],
+        sx: centerX + x3 * scale,
+        sy: centerY - y2 * scale,
+        size: radius * 0.1 * scale,
+        depth,
+      });
+      tileIndex += 1;
+    }
+  }
+
+  // Far tiles first so nearer ones overlap them.
+  tiles.sort((a, b) => a.depth - b.depth);
+
+  for (const tile of tiles) {
+    context.save();
+    context.globalAlpha = 0.32 + 0.68 * tile.depth;
+    context.translate(tile.sx, tile.sy);
+    context.rotate(Math.sin(tile.sx / 420) * 0.03);
+    context.shadowColor = "rgba(214,194,131,0.45)";
+    context.shadowBlur = 26 * tile.depth;
+    context.fillStyle = "#0E0C16";
+    roundedRect(
+      context,
+      -tile.size / 2 - 5,
+      -tile.size / 2 - 5,
+      tile.size + 10,
+      tile.size + 10,
+      12,
+    );
+    context.fill();
+    context.shadowBlur = 0;
+    drawPhoto(
+      context,
+      tile.image,
+      -tile.size / 2,
+      -tile.size / 2,
+      tile.size,
+      tile.size,
+      9,
+      "#241E33",
+    );
+    context.restore();
+  }
+
+  // Seat the dome in darkness at the bottom so the letter stays legible.
+  const scrim = context.createLinearGradient(0, 1280, 0, REEL_HEIGHT);
+  scrim.addColorStop(0, "rgba(0,0,0,0)");
+  scrim.addColorStop(1, "rgba(0,0,0,0.74)");
+  context.fillStyle = scrim;
+  context.fillRect(0, 1280, REEL_WIDTH, REEL_HEIGHT - 1280);
+
+  drawTitle(
+    context,
+    input,
+    fonts,
+    "#F5F0FF",
+    "rgba(245,240,255,0.64)",
+    GOLD,
+    ease((progress - 0.28) / 0.42),
+    1650,
+  );
+}
+
 function applyAtmosphere(
   context: CanvasRenderingContext2D,
   template: { accent: string; background: string },
@@ -1495,6 +1646,9 @@ export function drawMemoryFrame(
       break;
     case "3d-cinema-carousel":
       drawCinemaCarousel(context, input, images, clamped, view, fonts);
+      break;
+    case "3d-memory-dome":
+      drawMemoryDome(context, input, images, clamped, view, fonts);
       break;
     default:
       drawClothesline(context, input, images, clamped, view, fonts);

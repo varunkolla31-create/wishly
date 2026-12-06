@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "3D reels",
   description:
-    "10 scenes × 15 moods. Browse every 3D memory reel, or open the workbench to put your own photos in one and export a silent 9:16 video.",
+    "11 scenes × 15 moods. Browse every 3D memory reel, or open the workbench to put your own photos in one and export a silent 9:16 video.",
   path: "/templates",
 });
 
@@ -35,7 +35,7 @@ export default async function ReelsPage({
           Your photos, in a little world.
         </h1>
         <p className="mt-5 max-w-2xl text-body text-ink-muted">
-          10 scenes × 15 moods. Browse the catalog to find a look, then open the
+          11 scenes × 15 moods. Browse the catalog to find a look, then open the
           workbench to put your own photos inside it and export a silent 9:16
           reel. Same place, two ways to work.
         </p>
