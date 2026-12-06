@@ -28,11 +28,13 @@ describe("legal placeholders", () => {
     clearEnv();
     const values = legalValues();
 
-    // With nothing configured the placeholders must survive verbatim.
-    expect(values["{{LEGAL_ENTITY}}"]).toBe("{{LEGAL_ENTITY}}");
-    expect(values["{{REGISTERED_ADDRESS}}"]).toBe("{{REGISTERED_ADDRESS}}");
-    expect(values["{{CONTACT_EMAIL}}"]).toBe("{{CONTACT_EMAIL}}");
-    expect(values["{{GRIEVANCE_EMAIL}}"]).toBe("{{GRIEVANCE_EMAIL}}");
+    // The entity falls back to "Wishly"; address and contact are omitted
+    // entirely rather than faked, so the page can hide those clauses.
+    expect(values["{{LEGAL_ENTITY}}"]).toBe("Wishly");
+    expect(values["{{REGISTERED_ADDRESS}}"]).toBe("");
+    expect(values["{{CONTACT_EMAIL}}"]).toBe("");
+    expect(values["{{GRIEVANCE_EMAIL}}"]).toBe("");
+    expect(values["{{EFFECTIVE_DATE}}"]).toBe("");
   });
 
   it("uses configured values when present", () => {
@@ -51,15 +53,18 @@ describe("legal placeholders", () => {
     expect(legalValues()["{{GRIEVANCE_EMAIL}}"]).toBe("hello@example.test");
   });
 
-  it("fills every known placeholder", () => {
+  it("resolves every placeholder to a clean value, never a raw token", () => {
     clearEnv();
+    // With nothing configured the page must not render a {{TOKEN}}.
     const template = LEGAL_PLACEHOLDERS.join(" | ");
     const filled = fillLegal(template);
+    expect(isPlaceholderMissing(filled)).toBe(false);
+    expect(filled).not.toContain("{{");
+    expect(filled).toContain("Wishly");
+  });
 
-    // Filling with the placeholder values leaves them in place, which is the
-    // honest result when nothing is configured.
-    expect(isPlaceholderMissing(filled)).toBe(true);
-
+  it("fills configured placeholders with the real values", () => {
+    clearEnv();
     process.env.NEXT_PUBLIC_LEGAL_ENTITY = "Example Labs Private Limited";
     process.env.NEXT_PUBLIC_CONTACT_EMAIL = "hello@example.test";
     process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL = "grievance@example.test";

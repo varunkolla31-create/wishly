@@ -6,7 +6,9 @@ export type MemoryRigId =
   | "3d-gift-box-explosion"
   | "3d-film-reel-projector"
   | "3d-scrapbook-flipbook"
-  | "3d-candle-sanctuary";
+  | "3d-candle-sanctuary"
+  | "3d-orbit-rings"
+  | "3d-cinema-carousel";
 
 export type AtmosphereId =
   | "classic"
@@ -178,6 +180,37 @@ const MEMORY_RIGS: MemoryRig[] = [
     categories: ["get-well-soon", "sorry", "remembrance"],
     tone: "calm",
     samplePhotos: samples(3, 11, 5, 1, 4),
+  },
+  {
+    id: "3d-orbit-rings",
+    name: "3D Orbit Rings",
+    tagline: "Concentric rings, drifting in the dark.",
+    description:
+      "Two or three concentric rings of photos turn at different speeds through soft atmospheric fog, a camera you can drag to orbit the whole system.",
+    categories: [
+      "birthday",
+      "anniversary",
+      "friendship",
+      "graduation",
+      "new-year",
+    ],
+    tone: "fun",
+    samplePhotos: samples(0, 2, 4, 6, 8, 10),
+  },
+  {
+    id: "3d-cinema-carousel",
+    name: "3D Cinema Carousel",
+    tagline: "A curved filmstrip, gliding past.",
+    description:
+      "A curved row of photos slides past the camera with true depth of field — the centre frame sharp, the edges falling softly out of focus.",
+    categories: [
+      "love-valentine",
+      "wedding-engagement",
+      "anniversary",
+      "baby-shower-newborn",
+    ],
+    tone: "fun",
+    samplePhotos: samples(1, 3, 5, 7, 9, 11),
   },
 ];
 

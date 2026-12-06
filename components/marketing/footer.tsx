@@ -14,8 +14,8 @@ const FOOTER_LINKS = [
 ];
 
 export function SiteFooter() {
-  const contact = contactEmail();
-  const grievance = grievanceEmail();
+  const contact = contactEmail()?.trim();
+  const grievance = grievanceEmail()?.trim();
 
   return (
     <footer className="border-t border-hairline bg-sand">
@@ -37,10 +37,16 @@ export function SiteFooter() {
                 </a>
               </>
             ) : (
-              // Never invent an address. If it is not configured, say so.
-              <span className="text-xs">
-                Contact address not configured for this deployment.
-              </span>
+              <>
+                Questions or a problem?{" "}
+                <Link
+                  href="/report"
+                  className="underline underline-offset-4 transition-colors hover:text-ink"
+                >
+                  Report a page
+                </Link>{" "}
+                and we&apos;ll take a look.
+              </>
             )}
           </p>
           {grievance && grievance !== contact ? (

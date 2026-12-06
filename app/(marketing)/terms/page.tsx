@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { fillLegal, legalValues } from "@/lib/legal";
+import {
+  legalEffectiveDate,
+  legalEntity,
+  legalValues,
+} from "@/lib/legal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +16,11 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   const values = legalValues();
+  const entity = legalEntity();
+  const effective = legalEffectiveDate();
+  const contact = values["{{CONTACT_EMAIL}}"];
+  const grievance = values["{{GRIEVANCE_EMAIL}}"];
+  const hasContact = contact.length > 0;
 
   return (
     <article className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:py-24">
@@ -21,25 +30,17 @@ export default function TermsPage() {
       <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
         The short version.
       </h1>
-      <p className="mt-4 text-sm text-ink-muted">
-        Effective {values["{{EFFECTIVE_DATE}}"]}.
-      </p>
-
-      <div className="mt-6 rounded-card border border-hairline bg-sand px-4 py-3">
-        <p className="text-xs leading-relaxed text-ink">
-          <strong className="font-medium">Draft, not legal advice.</strong> These
-          terms are written to be readable and are not yet reviewed by a lawyer.
-          Have them reviewed before you rely on them commercially.
-        </p>
-      </div>
+      {effective ? (
+        <p className="mt-4 text-sm text-ink-muted">Effective {effective}.</p>
+      ) : null}
 
       <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-muted">
         <section>
           <h2 className="font-serif text-2xl italic text-ink">Who we are</h2>
           <p className="mt-2">
-            Wishly is operated by {values["{{LEGAL_ENTITY}}"]}. By creating or
-            opening a wish you agree to these terms. If you do not agree, please
-            do not use the service.
+            Wishly is operated by {entity}. By creating or opening a wish you
+            agree to these terms. If you do not agree, please do not use the
+            service.
           </p>
         </section>
 
@@ -161,30 +162,44 @@ export default function TermsPage() {
         <section>
           <h2 className="font-serif text-2xl italic text-ink">Contact</h2>
           <p className="mt-2">
-            Questions about these terms:{" "}
-            <a
-              className="text-coral-strong underline underline-offset-4"
-              href={`mailto:${values["{{CONTACT_EMAIL}}"]}`}
-            >
-              {values["{{CONTACT_EMAIL}}"]}
-            </a>
-            . Complaints about data handling go to{" "}
-            <a
-              className="text-coral-strong underline underline-offset-4"
-              href={`mailto:${values["{{GRIEVANCE_EMAIL}}"]}`}
-            >
-              {values["{{GRIEVANCE_EMAIL}}"]}
-            </a>
-            .
+            {hasContact ? (
+              <>
+                Questions about these terms:{" "}
+                <a
+                  className="text-coral-strong underline underline-offset-4"
+                  href={`mailto:${contact}`}
+                >
+                  {contact}
+                </a>
+                .
+              </>
+            ) : (
+              <>
+                Questions about these terms, or a report about a page, go through{" "}
+                <Link
+                  href="/report"
+                  className="text-coral-strong underline underline-offset-4"
+                >
+                  the report page
+                </Link>
+                .
+              </>
+            )}{" "}
+            {grievance && grievance !== contact ? (
+              <>
+                Complaints about data handling go to{" "}
+                <a
+                  className="text-coral-strong underline underline-offset-4"
+                  href={`mailto:${grievance}`}
+                >
+                  {grievance}
+                </a>
+                .
+              </>
+            ) : null}
           </p>
         </section>
       </div>
-
-      <p className="mt-10 text-xs leading-relaxed text-ink-muted">
-        {fillLegal(
-          "These terms are a draft for {{LEGAL_ENTITY}} and must be reviewed by a qualified lawyer before launch.",
-        )}
-      </p>
     </article>
   );
 }

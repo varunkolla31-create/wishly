@@ -19,6 +19,7 @@ export function PublishSuccess({
   hint,
   shareUrl,
   manageUrl,
+  contributorUrl,
   expiresAt,
   guest = false,
 }: {
@@ -30,14 +31,16 @@ export function PublishSuccess({
   shareUrl?: string;
   /** One-time manage link for a creator who published without signing in. */
   manageUrl?: string;
+  /** Link friends use to add a photo + note; approve from the manage page. */
+  contributorUrl?: string | null;
   expiresAt?: string | null;
   guest?: boolean;
 }) {
   const [origin, setOrigin] = useState("");
   const [qr, setQr] = useState<string | null>(null);
-  const [copied, setCopied] = useState<"link" | "password" | "manage" | null>(
-    null,
-  );
+  const [copied, setCopied] = useState<
+    "link" | "password" | "manage" | "contributor" | null
+  >(null);
 
   useEffect(() => {
     const base = window.location.origin;
@@ -59,7 +62,7 @@ export function PublishSuccess({
   const url = shareUrl || (origin ? `${origin}/w/${wishId}` : "");
   const shareTitle = title || "A wish for you";
 
-  async function copy(value: string, which: "link" | "password" | "manage") {
+  async function copy(value: string, which: "link" | "password" | "manage" | "contributor") {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(which);
@@ -254,6 +257,39 @@ export function PublishSuccess({
                 .
               </p>
             ) : null}
+          </div>
+        ) : null}
+
+        {contributorUrl ? (
+          <div className="mt-6 rounded-card border border-hairline bg-sand p-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+              Friends can add to it
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-ink">
+              Share this link. Friends add a photo and a short note — no sign-in —
+              and nothing appears until you approve it on your manage page.
+            </p>
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+              <input
+                readOnly
+                aria-label="Contributor link"
+                value={contributorUrl}
+                onFocus={(event) => event.currentTarget.select()}
+                className="min-h-12 min-w-0 flex-1 rounded-full border border-hairline bg-canvas px-4 text-xs text-ink"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => copy(contributorUrl, "contributor")}
+              >
+                {copied === "contributor" ? (
+                  <Check aria-hidden="true" className="size-4" />
+                ) : (
+                  <Copy aria-hidden="true" className="size-4" />
+                )}
+                Copy
+              </Button>
+            </div>
           </div>
         ) : null}
 

@@ -25,10 +25,16 @@ async function walkSource(dir: string, out: string[] = []): Promise<string[]> {
 }
 
 describe("catalog honesty", () => {
-  it("ships 8 scenes and 15 moods", () => {
-    expect(MEMORY_RIGS_PUBLIC).toHaveLength(8);
+  it("ships 10 scenes and 15 moods", () => {
+    expect(MEMORY_RIGS_PUBLIC).toHaveLength(10);
     expect(MEMORY_ATMOSPHERES_PUBLIC).toHaveLength(15);
-    expect(MEMORY_TEMPLATES).toHaveLength(120);
+    expect(MEMORY_TEMPLATES).toHaveLength(150);
+  });
+
+  it("includes the orbit-rings and cinema-carousel rigs", () => {
+    const ids = MEMORY_RIGS_PUBLIC.map((rig) => rig.id);
+    expect(ids).toContain("3d-orbit-rings");
+    expect(ids).toContain("3d-cinema-carousel");
   });
 
   it("gives every card a distinct tagline", () => {
@@ -72,7 +78,7 @@ describe("catalog honesty", () => {
       path.join(ROOT, "app/(marketing)/templates/page.tsx"),
       "utf8",
     );
-    expect(page).toContain("8 scenes × 15 moods");
+    expect(page).toContain("10 scenes × 15 moods");
     expect(page).not.toContain("rigs and atmospheres");
   });
 });

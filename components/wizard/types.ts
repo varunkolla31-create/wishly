@@ -1,5 +1,5 @@
 import type { MusicBinding } from "@/lib/music/types";
-import type { WishGateMode } from "@/lib/repos/types";
+import type { UnlockRitual, WishGateMode } from "@/lib/repos/types";
 
 export const WIZARD_STEPS = [
   { id: "occasion", label: "Occasion" },
@@ -28,6 +28,7 @@ export interface DraftValues {
   quizAnswerIndex: number;
   quizWrongToast: string;
   gateMode: WishGateMode;
+  unlockRitual: UnlockRitual | null;
   reelTemplateId: string;
   mediaKeys: string[];
   musicId: string | null;

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CalendarClock, Lock, MonitorPlay } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarClock, Check, Lock, MonitorPlay } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -63,6 +63,8 @@ interface GuestDraft {
   quizAnswerIndex: number;
   quizWrongToast: string;
   gateMode: "password" | "quiz" | "both";
+  unlockRitual: string | null;
+  allowContributions: boolean;
   reelTemplateId: string;
   musicId: string | null;
   music: MusicBinding | null;
@@ -88,6 +90,8 @@ const EMPTY_DRAFT: GuestDraft = {
   quizAnswerIndex: 0,
   quizWrongToast: "",
   gateMode: "password",
+  unlockRitual: null,
+  allowContributions: false,
   reelTemplateId: defaultMemoryTemplateId("birthday"),
   musicId: "warm-glow",
   music: null,
@@ -131,6 +135,7 @@ export function GuestWizard({
     hint: string | null;
     shareUrl?: string;
     manageUrl?: string;
+    contributorUrl?: string | null;
     expiresAt?: string | null;
     guest?: boolean;
   } | null>(null);
@@ -371,6 +376,7 @@ export function GuestWizard({
             ? draft.quizWrongToast.trim()
             : null,
           gateMode: draft.gateMode,
+          unlockRitual: draft.unlockRitual,
           reelTemplateId: draft.reelTemplateId || null,
           mediaKeys,
           musicId: draft.music ? null : draft.musicId,
@@ -515,6 +521,8 @@ export function GuestWizard({
             musicId: draft.music ? null : draft.musicId,
             hint: draft.hint.trim() || null,
             password: draft.password,
+            unlockRitual: draft.unlockRitual,
+            allowContributions: draft.allowContributions,
           }),
         },
       );
@@ -525,6 +533,7 @@ export function GuestWizard({
           wishId: string;
           shareUrl: string;
           manageUrl: string;
+          contributorUrl?: string | null;
           expiresAt: string | null;
         };
         error?: { message?: string };
@@ -561,6 +570,7 @@ export function GuestWizard({
         hint: draft.hint.trim() || null,
         shareUrl: publishBody.data.shareUrl,
         manageUrl: publishBody.data.manageUrl,
+        contributorUrl: publishBody.data.contributorUrl ?? null,
         expiresAt: publishBody.data.expiresAt,
       });
     } catch (error) {
@@ -625,25 +635,42 @@ export function GuestWizard({
       ) : null}
 
       <ol className="mt-8 flex flex-wrap gap-2" aria-label="Wizard steps">
-        {STEPS.map((label, index) => (
-          <li key={label}>
-            <button
-              type="button"
-              onClick={() => setStep(index)}
-              aria-current={step === index ? "step" : undefined}
-              className={cn(
-                "inline-flex min-h-9 items-center rounded-full border px-3 text-xs font-medium transition-colors",
-                step === index
-                  ? "border-ink bg-ink text-canvas"
-                  : index < step
-                    ? "border-hairline bg-surface text-ink"
-                    : "border-hairline bg-surface text-ink-muted",
-              )}
-            >
-              {index + 1}. {label}
-            </button>
-          </li>
-        ))}
+        {STEPS.map((label, index) => {
+          const isCurrent = step === index;
+          const isComplete = index < step;
+          return (
+            <li key={label}>
+              <button
+                type="button"
+                onClick={() => setStep(index)}
+                aria-current={isCurrent ? "step" : undefined}
+                className={cn(
+                  "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors",
+                  isCurrent
+                    ? "border-coral-strong bg-coral-strong text-white"
+                    : isComplete
+                      ? "border-hairline bg-surface text-ink"
+                      : "border-hairline bg-transparent text-ink-muted hover:text-ink",
+                )}
+              >
+                {isComplete ? (
+                  <Check aria-hidden="true" className="size-3.5 text-success" />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "tabular-nums",
+                      isCurrent ? "text-white/80" : "text-ink-muted",
+                    )}
+                  >
+                    {index + 1}.
+                  </span>
+                )}
+                {label}
+              </button>
+            </li>
+          );
+        })}
       </ol>
 
       <div className="mt-8">
@@ -674,8 +701,12 @@ export function GuestWizard({
             category={draft.category}
             reelTemplateId={draft.reelTemplateId}
             photos={reelPhotos}
+            pageTemplateId={draft.templateId}
             onReelSelect={(selected: MemoryTemplate) =>
               update("reelTemplateId", selected.id)
+            }
+            onPageTemplateSelect={(selected) =>
+              update("templateId", selected.id)
             }
             onReelConfirm={() => go(1)}
           />
@@ -753,8 +784,9 @@ export function GuestWizard({
                       : "Your uploaded photos and video frames will appear here."}
                   </p>
                   <p>
-                    Everything stays private. Photos, videos and frames upload
-                    after you sign in to publish.
+                    {authenticated
+                      ? "Everything stays private. Your photos and video frames upload to Wishly's servers the moment you publish."
+                      : "Everything stays private. Publishing without an account works too — your photos and video frames upload the moment you publish."}
                   </p>
                 </div>
               </div>
@@ -950,6 +982,64 @@ export function GuestWizard({
                     {label}
                   </button>
                 ))}
+              </div>
+
+              <div>
+                <span className={labelClass}>Unlock ritual (optional)</span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {(
+                    [
+                      [null, "None"],
+                      ["wax-seal", "Wax seal"],
+                      ["blow-candles", "Blow candles"],
+                      ["light-diyas", "Light 5 diyas"],
+                      ["scratch-foil", "Scratch gold foil"],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => update("unlockRitual", value)}
+                      aria-pressed={draft.unlockRitual === value}
+                      className={cn(
+                        "min-h-9 rounded-full border px-3 text-xs font-medium transition-colors",
+                        draft.unlockRitual === value
+                          ? "border-ink bg-ink text-canvas"
+                          : "border-hairline bg-canvas text-ink hover:bg-hover",
+                      )}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p className={hintClass}>
+                  A small interactive moment before the password box — break a
+                  wax seal, blow out candles, light diyas or scratch gold foil.
+                </p>
+              </div>
+
+              <div className="rounded-card border border-hairline bg-canvas p-4">
+                <label className="flex items-start justify-between gap-3">
+                  <span>
+                    <span className="block text-sm font-medium text-ink">
+                      Allow friends to contribute
+                    </span>
+                    <span className="mt-1 block text-xs leading-relaxed text-ink-muted">
+                      Get a link friends can use — no sign-in — to add one photo
+                      and a short note. You approve everything from your manage
+                      page before it appears.
+                    </span>
+                  </span>
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={draft.allowContributions}
+                    onChange={(event) =>
+                      update("allowContributions", event.target.checked)
+                    }
+                    className="mt-1 size-5 shrink-0 accent-[var(--coral-strong)]"
+                  />
+                </label>
               </div>
 
               {draft.gateMode !== "quiz" ? (

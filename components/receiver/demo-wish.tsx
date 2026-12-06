@@ -127,8 +127,7 @@ export function DemoWish({ wish }: { wish: DemoWishData }) {
             </p>
             <Link
               href="/create"
-              className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-medium text-white"
-              style={{ backgroundColor: palette.accent }}
+              className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-coral-strong px-6 text-sm font-medium text-white transition-colors hover:bg-coral-strong-hover"
             >
               Create your own
             </Link>

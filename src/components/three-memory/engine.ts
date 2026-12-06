@@ -1249,6 +1249,177 @@ function drawScrapbook(
   );
 }
 
+/**
+ * Two concentric rings of photos turning at different speeds through soft
+ * atmospheric fog. The outer ring is larger and dimmer; the inner ring is
+ * closer, sharper and counter-rotates. Depth reads from scale and alpha.
+ */
+function drawOrbitRings(
+  context: CanvasRenderingContext2D,
+  input: MemoryReelInput,
+  images: HTMLImageElement[],
+  progress: number,
+  view: MemoryView,
+  fonts: ReelFonts,
+) {
+  const background = context.createRadialGradient(
+    REEL_WIDTH / 2,
+    860,
+    60,
+    REEL_WIDTH / 2,
+    860,
+    1180,
+  );
+  background.addColorStop(0, "#15121C");
+  background.addColorStop(0.6, "#0C0A12");
+  background.addColorStop(1, "#050409");
+  context.fillStyle = background;
+  context.fillRect(0, 0, REEL_WIDTH, REEL_HEIGHT);
+
+  // Soft fog pooling low in the frame.
+  const fog = context.createLinearGradient(0, 1200, 0, REEL_HEIGHT);
+  fog.addColorStop(0, "rgba(214,194,131,0)");
+  fog.addColorStop(0.5, "rgba(214,194,131,0.08)");
+  fog.addColorStop(1, "rgba(214,194,131,0)");
+  context.fillStyle = fog;
+  context.fillRect(0, 1200, REEL_WIDTH, REEL_HEIGHT - 1200);
+
+  const fov = 900;
+  const rings = [
+    { radius: 620, speed: 1, size: 200, alpha: 0.55 },
+    { radius: 380, speed: -1.35, size: 270, alpha: 0.9 },
+  ];
+
+  type Card = { image: HTMLImageElement | undefined; x: number; z: number; scale: number; size: number; alpha: number };
+  const cards: Card[] = [];
+
+  rings.forEach((ring, ringIndex) => {
+    const slotCount = ringIndex === 0 ? Math.max(6, images.length) : Math.max(4, Math.ceil(images.length / 2));
+    const orbit = progress * Math.PI * 2 * ring.speed + (view.orbit ?? 0) * (ringIndex === 0 ? 1 : -1);
+    for (let index = 0; index < slotCount; index += 1) {
+      const image = images[index % Math.max(1, images.length)];
+      const angle = orbit + (index / slotCount) * Math.PI * 2;
+      // Flatten the vertical axis so the ring reads as an ellipse in space.
+      const x = Math.sin(angle) * ring.radius;
+      const z = Math.cos(angle) * ring.radius;
+      const scale = fov / (fov + z);
+      cards.push({ image, x, z, scale, size: ring.size * scale, alpha: ring.alpha });
+    }
+  });
+
+  // Painter's algorithm: far cards (small scale) first.
+  cards.sort((a, b) => a.scale - b.scale);
+
+  for (const card of cards) {
+    const size = card.size;
+    const depthAlpha = clamp(0.25 + 0.75 * ((card.z + 700) / 1400)) * card.alpha;
+    context.save();
+    context.globalAlpha = depthAlpha;
+    context.translate(REEL_WIDTH / 2 + card.x, 820 + card.z * 0.12);
+    context.rotate(Math.sin(card.z / 600) * 0.08);
+    context.shadowColor = "rgba(214,194,131,0.5)";
+    context.shadowBlur = 30 * card.scale;
+    context.fillStyle = "#0E0C14";
+    roundedRect(context, -size / 2 - 6, -size / 2 - 6, size + 12, size + 12, 18);
+    context.fill();
+    context.shadowBlur = 0;
+    drawPhoto(context, card.image, -size / 2, -size / 2, size, size, 12, "#241E33");
+    context.restore();
+  }
+
+  drawTitle(
+    context,
+    input,
+    fonts,
+    "#F4EEE2",
+    "rgba(244,238,226,0.6)",
+    GOLD,
+    ease((progress - 0.35) / 0.4),
+    1620,
+  );
+}
+
+/**
+ * A curved row of photos sliding past the camera. The centre frame sits
+ * sharp and large; frames toward the edges curve away, shrink and blur —
+ * a depth-of-field "cinema" read built from scale and layered alpha.
+ */
+function drawCinemaCarousel(
+  context: CanvasRenderingContext2D,
+  input: MemoryReelInput,
+  images: HTMLImageElement[],
+  progress: number,
+  view: MemoryView,
+  fonts: ReelFonts,
+) {
+  const background = context.createLinearGradient(0, 0, 0, REEL_HEIGHT);
+  background.addColorStop(0, "#0A0810");
+  background.addColorStop(0.55, "#140F1A");
+  background.addColorStop(1, "#060409");
+  context.fillStyle = background;
+  context.fillRect(0, 0, REEL_WIDTH, REEL_HEIGHT);
+
+  // A warm pool of light behind the row.
+  const pool = context.createRadialGradient(REEL_WIDTH / 2, 900, 80, REEL_WIDTH / 2, 900, 900);
+  pool.addColorStop(0, "rgba(214,194,131,0.16)");
+  pool.addColorStop(1, "rgba(214,194,131,0)");
+  context.fillStyle = pool;
+  context.fillRect(0, 0, REEL_WIDTH, REEL_HEIGHT);
+
+  const count = Math.max(1, images.length);
+  const slide = progress * count;
+  const centerY = 900;
+
+  type Frame = { image: HTMLImageElement | undefined; offset: number };
+  const frames: Frame[] = [];
+  for (let index = 0; index < count; index += 1) {
+    // Position relative to the current slide, wrapped into [-count/2, count/2).
+    let offset = index - slide;
+    offset = ((offset + count / 2) % count + count) % count - count / 2;
+    frames.push({ image: images[index], offset });
+  }
+  frames.sort((a, b) => Math.abs(b.offset) - Math.abs(a.offset));
+
+  const spacing = 470;
+  for (const frame of frames) {
+    const distance = Math.abs(frame.offset);
+    const scale = 1 / (1 + distance * 0.32);
+    const width = 420 * scale;
+    const height = 560 * scale;
+    const x = REEL_WIDTH / 2 + frame.offset * spacing;
+    // Curve the row: outer frames ride up and back.
+    const y = centerY + distance * distance * 46;
+    const alpha = clamp(1 - distance * 0.24);
+    const blur = Math.min(14, distance * 5);
+
+    context.save();
+    context.globalAlpha = alpha;
+    context.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : "none";
+    context.translate(x, y);
+    context.rotate(frame.offset * 0.05);
+    context.shadowColor = "rgba(0,0,0,0.6)";
+    context.shadowBlur = 40 * scale;
+    context.fillStyle = "#0D0A12";
+    roundedRect(context, -width / 2 - 8, -height / 2 - 8, width + 16, height + 16, 20);
+    context.fill();
+    context.shadowBlur = 0;
+    context.filter = "none";
+    drawPhoto(context, frame.image, -width / 2, -height / 2, width, height, 14, "#2A2138");
+    context.restore();
+  }
+
+  drawTitle(
+    context,
+    input,
+    fonts,
+    "#F6EFE6",
+    "rgba(246,239,230,0.62)",
+    GOLD,
+    ease((progress - 0.3) / 0.4),
+    1640,
+  );
+}
+
 function applyAtmosphere(
   context: CanvasRenderingContext2D,
   template: { accent: string; background: string },
@@ -1318,6 +1489,12 @@ export function drawMemoryFrame(
       break;
     case "3d-candle-sanctuary":
       drawCandleSanctuary(context, input, images, clamped, view, fonts);
+      break;
+    case "3d-orbit-rings":
+      drawOrbitRings(context, input, images, clamped, view, fonts);
+      break;
+    case "3d-cinema-carousel":
+      drawCinemaCarousel(context, input, images, clamped, view, fonts);
       break;
     default:
       drawClothesline(context, input, images, clamped, view, fonts);

@@ -54,6 +54,7 @@ describe("public wish projection", () => {
       "templateId",
       "tone",
       "unlockAt",
+      "unlockRitual",
     ]);
 
     const serialized = JSON.stringify(meta);

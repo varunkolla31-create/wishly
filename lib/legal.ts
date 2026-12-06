@@ -1,12 +1,13 @@
 import { contactEmail, grievanceEmail, siteUrl } from "@/lib/config-public";
 
 /**
- * Legal copy placeholders.
+ * Legal copy values.
  *
- * Nothing here is invented: if a value is not configured the page renders a
- * clearly marked placeholder ({{LEGAL_ENTITY}}, {{CONTACT_EMAIL}}, …) rather
- * than a plausible-looking fake. That placeholder is a build-time reminder to
- * fill the real value in before launch, and it should never ship to users.
+ * The pages never render raw `{{TOKEN}}` placeholders in production. Every
+ * value has a clean, honest fallback: the product is always attributable to
+ * "Wishly", and the address, contact and effective date are omitted (not
+ * faked) until they are configured. Omission is the safe default — a made-up
+ * company name or postal address would be worse than saying less.
  */
 
 export const LEGAL_PLACEHOLDERS = [
@@ -20,26 +21,38 @@ export const LEGAL_PLACEHOLDERS = [
 
 export type LegalPlaceholder = (typeof LEGAL_PLACEHOLDERS)[number];
 
+/** The operating entity, or "Wishly" until a real one is configured. */
+export function legalEntity(): string {
+  return process.env.NEXT_PUBLIC_LEGAL_ENTITY?.trim() || "Wishly";
+}
+
+/** Registered address, or null so the page can omit the clause entirely. */
+export function legalAddress(): string | null {
+  return process.env.NEXT_PUBLIC_LEGAL_ADDRESS?.trim() || null;
+}
+
+/** Effective date, or null so the page can hide the "Effective …" line. */
+export function legalEffectiveDate(): string | null {
+  return process.env.NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE?.trim() || null;
+}
+
 /**
- * `LEGAL_ENTITY` and `REGISTERED_ADDRESS` are read from public env because they
- * are printed on the page and carry no secret. They are intentionally empty by
- * default — there is no company to name yet.
+ * Resolved values for the token-based copy. Empty string means "not
+ * configured", which the pages turn into a clean omission rather than a
+ * dangling phrase.
  */
 export function legalValues(): Record<LegalPlaceholder, string> {
-  const entity = process.env.NEXT_PUBLIC_LEGAL_ENTITY ?? "";
-  const address = process.env.NEXT_PUBLIC_LEGAL_ADDRESS ?? "";
-  const contact = contactEmail();
-  const grievance = grievanceEmail();
-  const effective =
-    process.env.NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE ?? "not yet set";
+  const address = legalAddress();
+  const contact = contactEmail()?.trim() ?? "";
+  const grievance = grievanceEmail()?.trim() ?? contact;
 
   return {
-    "{{LEGAL_ENTITY}}": entity || "{{LEGAL_ENTITY}}",
-    "{{REGISTERED_ADDRESS}}": address || "{{REGISTERED_ADDRESS}}",
-    "{{CONTACT_EMAIL}}": contact || "{{CONTACT_EMAIL}}",
-    "{{GRIEVANCE_EMAIL}}": grievance || contact || "{{GRIEVANCE_EMAIL}}",
+    "{{LEGAL_ENTITY}}": legalEntity(),
+    "{{REGISTERED_ADDRESS}}": address ?? "",
+    "{{CONTACT_EMAIL}}": contact,
+    "{{GRIEVANCE_EMAIL}}": grievance,
     "{{SITE_URL}}": siteUrl(),
-    "{{EFFECTIVE_DATE}}": effective,
+    "{{EFFECTIVE_DATE}}": legalEffectiveDate() ?? "",
   };
 }
 
@@ -52,8 +65,9 @@ export function fillLegal(text: string): string {
   );
 }
 
+/** True if a string still contains an unresolved `{{TOKEN}}`. */
 export function isPlaceholderMissing(value: string): boolean {
-  return LEGAL_PLACEHOLDERS.some((placeholder) => value.includes(placeholder));
+  return /\{\{[A-Z_]+\}\}/.test(value);
 }
 
 /**

@@ -2,7 +2,9 @@
 
 import { useRef } from "react";
 import { MemoryTemplatePicker } from "@/src/components/three-memory/memory-template-picker";
+import { PageTemplatePicker } from "@/components/wizard/page-template-picker";
 import type { MemoryTemplate } from "@/src/components/three-memory/catalog";
+import type { TemplateDefinition } from "@/lib/catalog/types";
 
 export function TemplateStep({
   category,
@@ -10,12 +12,16 @@ export function TemplateStep({
   photos,
   onReelSelect,
   onReelConfirm,
+  pageTemplateId,
+  onPageTemplateSelect,
 }: {
   category: string;
   reelTemplateId: string;
   photos?: string[];
   onReelSelect: (template: MemoryTemplate) => void;
   onReelConfirm?: (template: MemoryTemplate) => void;
+  pageTemplateId: string;
+  onPageTemplateSelect: (template: TemplateDefinition) => void;
 }) {
   const advancingRef = useRef(false);
 
@@ -53,6 +59,10 @@ export function TemplateStep({
           onChange={handleSelect}
           onConfirm={onReelConfirm}
         />
+      </div>
+
+      <div className="mt-6 rounded-card border border-hairline bg-surface p-5">
+        <PageTemplatePicker value={pageTemplateId} onChange={onPageTemplateSelect} />
       </div>
     </div>
   );

@@ -82,7 +82,9 @@ export function MemoryWorkbench() {
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-medium text-ink">Photos</h2>
             <span className="text-xs text-ink-muted">
-              {activePhotos.length}/10 · at least 3
+              {photos.length > 0
+                ? `${photos.length}/10 uploaded`
+                : `0/10 uploaded · using ${initialPhotos.length} demo photos`}
             </span>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">

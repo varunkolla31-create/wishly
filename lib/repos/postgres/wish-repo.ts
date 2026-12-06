@@ -22,6 +22,7 @@ const COLUMNS: Record<string, string> = {
   quizAnswerIndex: "quiz_answer_index",
   quizWrongToast: "quiz_wrong_toast",
   gateMode: "gate_mode",
+  unlockRitual: "unlock_ritual",
   reelTemplateId: "reel_template_id",
   music: "music",
   mediaKeys: "media_keys",

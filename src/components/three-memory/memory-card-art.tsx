@@ -305,6 +305,72 @@ function CandleSanctuary({ photos, accent }: { photos: string[]; accent: string 
   );
 }
 
+function OrbitRings({ photos, accent }: { photos: string[]; accent: string }) {
+  const small = [
+    { left: "50%", top: "6%", rotate: 0 },
+    { left: "80%", top: "30%", rotate: 12 },
+    { left: "72%", top: "72%", rotate: 6 },
+    { left: "18%", top: "66%", rotate: -10 },
+    { left: "8%", top: "28%", rotate: -4 },
+  ];
+  return (
+    <div className="absolute inset-0">
+      <span
+        className="absolute left-1/2 top-1/2 size-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border"
+        style={{ borderColor: `${accent}40` }}
+      />
+      <span
+        className="absolute left-1/2 top-1/2 size-[56%] -translate-x-1/2 -translate-y-1/2 rounded-full border"
+        style={{ borderColor: `${accent}66` }}
+      />
+      {small.map((item, index) => (
+        <Photo
+          key={index}
+          src={photos[index % Math.max(photos.length, 1)] ?? ""}
+          className="absolute aspect-square w-[20%] rounded-[4px] border border-white/20 shadow-[0_10px_22px_rgba(0,0,0,0.5)]"
+          style={{ left: item.left, top: item.top, transform: `translate(-50%,-50%) rotate(${item.rotate}deg)` }}
+        />
+      ))}
+      <Photo
+        src={photos[0] ?? ""}
+        className="absolute left-1/2 top-1/2 aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-md border border-white/25 shadow-[0_16px_36px_rgba(0,0,0,0.6)]"
+      />
+    </div>
+  );
+}
+
+function CinemaCarousel({ photos, accent }: { photos: string[]; accent: string }) {
+  const frames = [
+    { left: "2%", top: "40%", rotate: -8, blur: 3, scale: 0.8, opacity: 0.6 },
+    { left: "22%", top: "34%", rotate: -4, blur: 1.5, scale: 0.9, opacity: 0.85 },
+    { left: "50%", top: "26%", rotate: 0, blur: 0, scale: 1, opacity: 1 },
+    { left: "78%", top: "34%", rotate: 4, blur: 1.5, scale: 0.9, opacity: 0.85 },
+    { left: "98%", top: "40%", rotate: 8, blur: 3, scale: 0.8, opacity: 0.6 },
+  ];
+  return (
+    <div className="absolute inset-0">
+      <span
+        className="absolute inset-x-0 top-1/2 h-[1px]"
+        style={{ backgroundColor: `${accent}33` }}
+      />
+      {frames.map((item, index) => (
+        <Photo
+          key={index}
+          src={photos[index % Math.max(photos.length, 1)] ?? ""}
+          className="absolute aspect-[3/4] w-[26%] rounded-md border border-white/20 shadow-[0_14px_30px_rgba(0,0,0,0.55)]"
+          style={{
+            left: item.left,
+            top: item.top,
+            opacity: item.opacity,
+            filter: item.blur > 0 ? `blur(${item.blur}px)` : "none",
+            transform: `translate(-50%,-50%) rotate(${item.rotate}deg) scale(${item.scale})`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 const ART: Record<MemoryRigId, (props: { photos: string[]; accent: string }) => ReactNode> = {
   "3d-polaroid-clothesline": PolaroidClothesline,
   "3d-vinyl-turntable": VinylTurntable,
@@ -314,6 +380,8 @@ const ART: Record<MemoryRigId, (props: { photos: string[]; accent: string }) => 
   "3d-film-reel-projector": FilmProjector,
   "3d-scrapbook-flipbook": Scrapbook,
   "3d-candle-sanctuary": CandleSanctuary,
+  "3d-orbit-rings": OrbitRings,
+  "3d-cinema-carousel": CinemaCarousel,
 };
 
 export function MemoryCardArt({

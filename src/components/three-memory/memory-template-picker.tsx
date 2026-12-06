@@ -5,6 +5,7 @@ import {
   type MemoryTemplate,
 } from "@/src/components/three-memory/catalog";
 import { MemoryCardArt } from "@/src/components/three-memory/memory-card-art";
+import { occasionLabel } from "@/lib/catalog/labels";
 import { usePhotoPreview } from "@/src/context/PhotoPreviewContext";
 import { cn } from "@/lib/utils/cn";
 
@@ -37,9 +38,9 @@ export function MemoryTemplatePicker({
         <div>
           <h3 className="text-sm font-medium text-ink">3D memory reel</h3>
           <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-            Made for {category.replaceAll("-", " ")}. Tap a reel to add your
-            photos and videos. On desktop, double-click or press Continue to
-            select it and move on.
+            Made for {occasionLabel(category).toLowerCase()}. Tap a reel to add
+            your photos and videos. On desktop, double-click or press Continue
+            to select it and move on.
           </p>
         </div>
       </div>

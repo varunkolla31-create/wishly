@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PhotoPreviewBar } from "@/components/marketing/photo-preview-bar";
 import { ReelsTabs } from "@/components/marketing/reels-tabs";
+import { TemplatePreview } from "@/components/marketing/template-preview";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { TEMPLATES } from "@/lib/catalog/templates";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "3D reels",
   description:
-    "8 scenes × 15 moods. Browse every 3D memory reel, or open the workbench to put your own photos in one and export a silent 9:16 video.",
+    "10 scenes × 15 moods. Browse every 3D memory reel, or open the workbench to put your own photos in one and export a silent 9:16 video.",
   path: "/templates",
 });
 
@@ -32,7 +35,7 @@ export default async function ReelsPage({
           Your photos, in a little world.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
-          8 scenes × 15 moods. Browse the catalog to find a look, then open the
+          10 scenes × 15 moods. Browse the catalog to find a look, then open the
           workbench to put your own photos inside it and export a silent 9:16
           reel. Same place, two ways to work.
         </p>
@@ -56,6 +59,44 @@ export default async function ReelsPage({
           <Reveal>
             <ReelsTabs initialTab={initialTab} />
           </Reveal>
+        </div>
+      </section>
+
+      <section id="page-templates" className="scroll-mt-40 border-t border-hairline bg-sand">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+            Interactive pages
+          </p>
+          <h2 className="mt-3 max-w-2xl font-serif text-3xl italic leading-tight text-ink sm:text-4xl">
+            How they open the wish.
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+            Four interactive page templates sit on top of any reel: blow out
+            birthday candles, break a wax seal, watch a bouquet bloom under the
+            stars, or turn the pages of a keepsake book.
+          </p>
+
+          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {TEMPLATES.filter((template) => template.experience).map((template) => (
+              <li key={template.id}>
+                <Link
+                  href={`/create?template=${template.id}`}
+                  className="group block rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                >
+                  <TemplatePreview
+                    template={template}
+                    className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
+                  />
+                  <span className="mt-2 block text-sm font-medium text-ink">
+                    {template.name}
+                  </span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-ink-muted">
+                    {template.tagline}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

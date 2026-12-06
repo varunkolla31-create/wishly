@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ManageWish } from "@/components/manage/manage-wish";
+import { contributionRepo } from "@/lib/repos/index";
+import { mediaProxyUrl } from "@/lib/media/read-url";
+import { mediaKindFromKey } from "@/lib/media/validate";
 import { isManageToken } from "@/lib/security/manage-token";
 import { siteUrl } from "@/lib/config-public";
 import { wishByManageToken } from "@/lib/wishes/anonymous";
@@ -25,6 +28,11 @@ export default async function ManagePage({
 
   const wish = await wishByManageToken(token);
   if (!wish) notFound();
+
+  const contributions =
+    wish.mode === "group"
+      ? await contributionRepo().listByWish(wish.wishId)
+      : [];
 
   return (
     <main className="mx-auto min-h-dvh max-w-2xl px-4 py-12 sm:px-6 lg:py-16">
@@ -53,6 +61,20 @@ export default async function ManagePage({
             views: wish.views,
             opened: wish.openedAt !== null,
             hasPassword: wish.passwordHash !== null,
+            contributorUrl: wish.contributorToken
+              ? `${siteUrl()}/c/${wish.contributorToken}`
+              : null,
+            contributions: contributions.map((item) => ({
+              contributionId: item.contributionId,
+              contributorName: item.contributorName,
+              type: item.type,
+              text: item.text,
+              status: item.status,
+              mediaUrl: item.mediaKey
+                ? mediaProxyUrl(item.mediaKey, wish.passwordVersion)
+                : null,
+              mediaKind: item.mediaKey ? mediaKindFromKey(item.mediaKey) : null,
+            })),
           }}
         />
       </div>

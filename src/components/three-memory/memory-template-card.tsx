@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MemoryCardArt } from "@/src/components/three-memory/memory-card-art";
 import { MemoryPreview } from "@/src/components/three-memory/memory-preview";
+import { occasionLabel } from "@/lib/catalog/labels";
 import type { MemoryTemplate } from "@/src/components/three-memory/catalog";
 
 export function MemoryTemplateCard({
@@ -115,9 +116,9 @@ export function MemoryTemplateCard({
                   {template.categories.slice(0, 6).map((category) => (
                     <span
                       key={category}
-                      className="rounded-full border border-hairline bg-surface px-2.5 py-1 text-[11px] capitalize text-ink-muted"
+                      className="rounded-full border border-hairline bg-surface px-2.5 py-1 text-[11px] text-ink-muted"
                     >
-                      {category.replaceAll("-", " ")}
+                      {occasionLabel(category)}
                     </span>
                   ))}
                 </div>

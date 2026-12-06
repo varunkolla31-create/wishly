@@ -12,6 +12,16 @@ import {
   MAX_MEDIA_PER_ANON_WISH,
 } from "@/lib/media/limits";
 
+export interface ManageContribution {
+  contributionId: string;
+  contributorName: string;
+  type: string;
+  text: string | null;
+  status: string;
+  mediaUrl: string | null;
+  mediaKind: string | null;
+}
+
 export interface ManageDetails {
   wishId: string;
   title: string;
@@ -23,6 +33,8 @@ export interface ManageDetails {
   views: number;
   opened: boolean;
   hasPassword: boolean;
+  contributorUrl: string | null;
+  contributions: ManageContribution[];
 }
 
 function formatDate(iso: string | null): string {
@@ -51,6 +63,11 @@ export function ManageWish({
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  const [busyContribution, setBusyContribution] = useState<string | null>(null);
+  const [contributions, setContributions] = useState(details.contributions);
+
+  const pending = contributions.filter((item) => item.status === "pending");
+  const approved = contributions.filter((item) => item.status === "approved");
 
   const remaining = daysLeft(details.expiresAt);
 
@@ -78,6 +95,31 @@ export function ManageWish({
       toast.error("Couldn't delete that wish.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function moderateContribution(
+    contributionId: string,
+    status: "approved" | "pending" | "hidden",
+  ) {
+    setBusyContribution(contributionId);
+    try {
+      const response = await fetch(`/api/manage/${token}/contributions`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contributionId, status }),
+      });
+      if (!response.ok) throw new Error("moderate_failed");
+      setContributions((current) =>
+        current.map((item) =>
+          item.contributionId === contributionId ? { ...item, status } : item,
+        ),
+      );
+      toast.success(status === "approved" ? "Approved" : "Updated");
+    } catch {
+      toast.error("Couldn't update that contribution.");
+    } finally {
+      setBusyContribution(null);
     }
   }
 
@@ -181,6 +223,108 @@ export function ManageWish({
           Open the wish →
         </Link>
       </div>
+
+      {details.contributorUrl ? (
+        <div className="rounded-card border border-hairline bg-surface p-6">
+          <h2 className="text-sm font-medium text-ink">Friends can add to it</h2>
+          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+            Share this link. Friends add a photo and a short note — no sign-in —
+            and nothing appears until you approve it here.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <input
+              readOnly
+              value={details.contributorUrl}
+              onFocus={(event) => event.currentTarget.select()}
+              aria-label="Contributor link"
+              className="min-h-12 min-w-0 flex-1 rounded-full border border-hairline bg-canvas px-4 text-xs text-ink"
+            />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                void navigator.clipboard
+                  .writeText(details.contributorUrl ?? "")
+                  .then(() => toast.success("Contributor link copied"))
+                  .catch(() => toast.error("Couldn't copy that."));
+              }}
+            >
+              <Copy aria-hidden="true" className="size-4" />
+              Copy
+            </Button>
+          </div>
+
+          <div className="mt-5">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
+              Waiting for your approval ({pending.length})
+            </h3>
+            {pending.length === 0 ? (
+              <p className="mt-2 text-xs text-ink-muted">
+                Nothing waiting right now.
+              </p>
+            ) : (
+              <ul className="mt-2 space-y-2">
+                {pending.map((item) => (
+                  <li
+                    key={item.contributionId}
+                    className="rounded-media border border-hairline bg-canvas p-3"
+                  >
+                    <div className="flex gap-3">
+                      {item.mediaUrl && item.mediaKind === "photo" ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={item.mediaUrl}
+                          alt=""
+                          className="size-16 shrink-0 rounded-media object-cover"
+                        />
+                      ) : null}
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-medium text-ink">
+                          {item.contributorName}
+                        </p>
+                        {item.text ? (
+                          <p className="mt-1 whitespace-pre-wrap text-xs leading-relaxed text-ink-muted">
+                            {item.text}
+                          </p>
+                        ) : null}
+                      </div>
+                    </div>
+                    <div className="mt-2 flex gap-2">
+                      <button
+                        type="button"
+                        disabled={busyContribution === item.contributionId}
+                        onClick={() =>
+                          moderateContribution(item.contributionId, "approved")
+                        }
+                        className="min-h-9 rounded-full bg-ink px-3 text-xs font-medium text-canvas disabled:opacity-50"
+                      >
+                        Approve
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busyContribution === item.contributionId}
+                        onClick={() =>
+                          moderateContribution(item.contributionId, "hidden")
+                        }
+                        className="min-h-9 rounded-full border border-hairline px-3 text-xs font-medium text-ink disabled:opacity-50"
+                      >
+                        Hide
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {approved.length > 0 ? (
+              <p className="mt-3 text-xs text-ink-muted">
+                {approved.length} approved{" "}
+                {approved.length === 1 ? "note is" : "notes are"} showing on the
+                wish page.
+              </p>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       <div className="rounded-card border border-hairline bg-surface p-6">
         <h2 className="text-sm font-medium text-ink">Delete this wish</h2>

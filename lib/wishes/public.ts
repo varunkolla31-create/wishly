@@ -5,7 +5,7 @@ import { mediaProxyUrl } from "@/lib/media/read-url";
 import type { MediaItem } from "@/lib/media/types";
 import type { MusicBinding } from "@/lib/music/types";
 import { contributionRepo } from "@/lib/repos/index";
-import type { ContributionType, Wish, WishGateMode } from "@/lib/repos/types";
+import type { ContributionType, UnlockRitual, Wish, WishGateMode } from "@/lib/repos/types";
 
 export type LockState = "locked" | "counting_down";
 
@@ -19,6 +19,7 @@ export interface PublicWishMeta {
   lockState: LockState;
   unlockAt: string | null;
   gateMode: WishGateMode;
+  unlockRitual: UnlockRitual | null;
   hasPassword: boolean;
   quizQuestion: string | null;
   quizOptions: string[] | null;
@@ -77,6 +78,7 @@ export function toPublicWishMeta(
     lockState: isUnlockTimeReached(wish, now) ? "locked" : "counting_down",
     unlockAt: wish.unlockAt,
     gateMode: wish.gateMode ?? "password",
+    unlockRitual: wish.unlockRitual ?? null,
     hasPassword: wish.passwordHash !== null,
     quizQuestion: wish.quizQuestion,
     quizOptions: wish.quizOptions,

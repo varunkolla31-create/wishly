@@ -73,7 +73,19 @@ export interface TemplateDefinition {
   palette: TemplatePalette;
   /** Gradient preview used by marketing cards; reveal styling derives from palette. */
   preview: { from: string; to: string };
+  /**
+   * Interactive page experience shown on the receiver's reveal page. When
+   * present, the reveal renders this instead of the generic letter layout.
+   */
+  experience?: InteractiveExperienceId;
 }
+
+/** The interactive page templates. Kept as a union so the registry is total. */
+export type InteractiveExperienceId =
+  | "cake-celebration"
+  | "love-scrapbook"
+  | "starry-bouquet"
+  | "flipbook-keepsake";
 
 export interface MusicTrack {
   id: string;

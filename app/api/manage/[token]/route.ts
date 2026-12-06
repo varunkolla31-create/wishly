@@ -1,10 +1,23 @@
 import { HttpError, ok, route } from "@/lib/api/respond";
+import { contributionRepo } from "@/lib/repos/index";
 import { isManageToken } from "@/lib/security/manage-token";
 import { wishByManageToken } from "@/lib/wishes/anonymous";
 import { deleteWishCascade } from "@/lib/wishes/delete";
+import { mediaProxyUrl } from "@/lib/media/read-url";
+import { mediaKindFromKey } from "@/lib/media/validate";
 import { isPublished } from "@/lib/wishes/public";
 
 export const runtime = "nodejs";
+
+interface ManageContribution {
+  contributionId: string;
+  contributorName: string;
+  type: string;
+  text: string | null;
+  status: string;
+  mediaUrl: string | null;
+  mediaKind: string | null;
+}
 
 interface ManageView {
   wishId: string;
@@ -17,6 +30,8 @@ interface ManageView {
   views: number;
   opened: boolean;
   hasPassword: boolean;
+  contributorUrl: string | null;
+  contributions: ManageContribution[];
 }
 
 function origin(request: Request): string {
@@ -42,6 +57,11 @@ export function GET(
       throw new HttpError(404, "not_found", "That manage link isn't valid.");
     }
 
+    const contributions =
+      wish.mode === "group"
+        ? await contributionRepo().listByWish(wish.wishId)
+        : [];
+
     const view: ManageView = {
       wishId: wish.wishId,
       title: wish.title || wish.receiverName || "Untitled wish",
@@ -53,6 +73,20 @@ export function GET(
       views: wish.views,
       opened: wish.openedAt !== null,
       hasPassword: wish.passwordHash !== null,
+      contributorUrl: wish.contributorToken
+        ? `${origin(request)}/c/${wish.contributorToken}`
+        : null,
+      contributions: contributions.map((item) => ({
+        contributionId: item.contributionId,
+        contributorName: item.contributorName,
+        type: item.type,
+        text: item.text,
+        status: item.status,
+        mediaUrl: item.mediaKey
+          ? mediaProxyUrl(item.mediaKey, wish.passwordVersion)
+          : null,
+        mediaKind: item.mediaKey ? mediaKindFromKey(item.mediaKey) : null,
+      })),
     };
 
     const response = ok(view);

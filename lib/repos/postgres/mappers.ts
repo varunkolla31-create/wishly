@@ -4,6 +4,7 @@ import type {
   ContributionStatus,
   ContributionType,
   Reply,
+  UnlockRitual,
   Wish,
   WishGateMode,
   WishMode,
@@ -37,6 +38,7 @@ export interface WishRow {
   quiz_answer_index: number | null;
   quiz_wrong_toast: string | null;
   gate_mode: string | null;
+  unlock_ritual: string | null;
   reel_template_id: string | null;
   media_keys: string[] | null;
   /** Reserved for the parked music refactor; unused by the current types. */
@@ -79,6 +81,7 @@ export function toWish(row: WishRow): Wish {
     quizAnswerIndex: row.quiz_answer_index,
     quizWrongToast: row.quiz_wrong_toast,
     gateMode: (row.gate_mode as WishGateMode | null) ?? "password",
+    unlockRitual: (row.unlock_ritual as UnlockRitual | null) ?? null,
     reelTemplateId: row.reel_template_id,
     music: (row.music as MusicBinding | null) ?? null,
     mediaKeys: row.media_keys ?? [],

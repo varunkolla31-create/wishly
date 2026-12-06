@@ -3,6 +3,10 @@
 import { ImagePlus, X } from "lucide-react";
 import Image from "next/image";
 import { MAX_PHOTOS, usePhotoPreview } from "@/src/context/PhotoPreviewContext";
+import { SAMPLE_PHOTOS } from "@/src/components/three-memory/catalog";
+
+/** How many demo photos every reel falls back to before the first upload. */
+const SAMPLE_COUNT = Math.min(5, SAMPLE_PHOTOS.length);
 
 export function PhotoPreviewBar() {
   const { photos, hasUploads, addFiles, clear } = usePhotoPreview();
@@ -47,7 +51,9 @@ export function PhotoPreviewBar() {
         </div>
 
         <span className="hidden text-xs text-ink-muted sm:inline">
-          {displayPhotos.length}/{MAX_PHOTOS} · live in every reel
+          {hasUploads
+            ? `${displayPhotos.length}/${MAX_PHOTOS} uploaded · live in every reel`
+            : `0/${MAX_PHOTOS} uploaded · using ${SAMPLE_COUNT} demo photos`}
         </span>
 
         {hasUploads ? (

@@ -28,6 +28,10 @@ export const draftPatchSchema = z.object({
   quizAnswerIndex: z.number().int().min(0).max(2).nullable().optional(),
   quizWrongToast: z.string().trim().max(120).nullable().optional(),
   gateMode: z.enum(["password", "quiz", "both"]).optional(),
+  unlockRitual: z
+    .enum(["wax-seal", "blow-candles", "light-diyas", "scratch-foil"])
+    .nullable()
+    .optional(),
   reelTemplateId: z.string().max(60).nullable().optional(),
   /** YouTube music binding. Never both this and musicId. */
   music: musicBindingSchema.nullable().optional(),

@@ -5,6 +5,16 @@ export type WishStatus = "draft" | "collecting" | "published" | "locked";
 export type WishMode = "solo" | "group";
 export type WishGateMode = "password" | "quiz" | "both";
 
+/**
+ * An optional interactive ritual the receiver performs before the wish opens,
+ * on top of the password/quiz gate. Null means no ritual — the standard letter.
+ */
+export type UnlockRitual =
+  | "wax-seal"
+  | "blow-candles"
+  | "light-diyas"
+  | "scratch-foil";
+
 export interface Wish {
   wishId: string;
   ownerId: string;
@@ -28,6 +38,8 @@ export interface Wish {
   quizAnswerIndex: number | null;
   quizWrongToast: string | null;
   gateMode: WishGateMode;
+  /** Optional interactive ritual shown before the gate. Null = none. */
+  unlockRitual: UnlockRitual | null;
   /** Native 3D memory reel template id. */
   reelTemplateId: string | null;
   /** YouTube music binding. Never both this and musicId. */

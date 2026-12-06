@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { UnlockRitualGate } from "@/components/receiver/unlock-ritual-gate";
 import { t } from "@/lib/i18n";
 import type { PublicWishMeta } from "@/lib/wishes/public";
 
@@ -67,6 +68,7 @@ export function LockScreen({ wish }: { wish: PublicWishMeta }) {
   const [error, setError] = useState<string | null>(null);
   const [attempts, setAttempts] = useState(0);
   const [cooldown, setCooldown] = useState(0);
+  const [ritualDone, setRitualDone] = useState(!wish.unlockRitual);
 
   useEffect(() => {
     setNow(Date.now());
@@ -286,6 +288,13 @@ export function LockScreen({ wish }: { wish: PublicWishMeta }) {
               {t("lock.heading")}
             </h1>
 
+            {wish.unlockRitual && !ritualDone ? (
+              <UnlockRitualGate
+                ritual={wish.unlockRitual}
+                onComplete={() => setRitualDone(true)}
+              />
+            ) : (
+              <>
             {needsPassword && wish.hint ? (
               <p className="mt-3 text-sm text-ink-muted">
                 {t("lock.hint")}: {wish.hint}
@@ -384,6 +393,8 @@ export function LockScreen({ wish }: { wish: PublicWishMeta }) {
                 </p>
               ) : null}
             </motion.form>
+              </>
+            )}
           </motion.div>
         )}
 

@@ -47,6 +47,7 @@ function initialValues(wish: SenderWish): DraftValues {
     quizAnswerIndex: wish.quizAnswerIndex ?? 0,
     quizWrongToast: wish.quizWrongToast ?? "",
     gateMode: wish.gateMode ?? "password",
+    unlockRitual: wish.unlockRitual ?? null,
     reelTemplateId: wish.reelTemplateId ?? defaultMemoryTemplateId(wish.category),
     mediaKeys: wish.mediaKeys,
     musicId: wish.musicId,
@@ -89,6 +90,7 @@ function toPatch(values: DraftValues) {
       ? values.quizWrongToast.trim()
       : null,
     gateMode: values.gateMode,
+    unlockRitual: values.unlockRitual,
     reelTemplateId: values.reelTemplateId || null,
     mediaKeys: values.mediaKeys,
     musicId: music ? null : values.musicId,
@@ -338,8 +340,14 @@ export function WishWizard({
           <TemplateStep
             category={values.category}
             reelTemplateId={values.reelTemplateId}
+            pageTemplateId={values.templateId}
             onReelSelect={(template) =>
               form.setValue("reelTemplateId", template.id, {
+                shouldDirty: true,
+              })
+            }
+            onPageTemplateSelect={(template) =>
+              form.setValue("templateId", template.id, {
                 shouldDirty: true,
               })
             }

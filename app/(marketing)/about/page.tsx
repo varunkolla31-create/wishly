@@ -12,8 +12,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function AboutPage() {
-  const contact = contactEmail();
-  const grievance = grievanceEmail();
+  const contact = contactEmail()?.trim();
+  const grievance = grievanceEmail()?.trim();
 
   return (
     <article className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:py-24">
@@ -55,36 +55,30 @@ export default function AboutPage() {
       <div className="mt-10 rounded-card border border-hairline bg-sand p-6">
         <h2 className="font-serif text-2xl italic text-ink">Get in touch</h2>
         <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-muted">
-          <li>
-            General questions:{" "}
-            {contact ? (
+          {contact ? (
+            <li>
+              General questions:{" "}
               <a
                 href={`mailto:${contact}`}
                 className="text-coral-strong underline underline-offset-4"
               >
                 {contact}
               </a>
-            ) : (
-              <span className="text-xs">
-                not configured on this deployment yet
-              </span>
-            )}
-          </li>
-          <li>
-            Data or grievance requests:{" "}
-            {grievance ? (
+            </li>
+          ) : null}
+          {grievance && grievance !== contact ? (
+            <li>
+              Data or grievance requests:{" "}
               <a
                 href={`mailto:${grievance}`}
                 className="text-coral-strong underline underline-offset-4"
               >
                 {grievance}
               </a>
-            ) : (
-              <span className="text-xs">not configured yet</span>
-            )}
-          </li>
+            </li>
+          ) : null}
           <li>
-            A page that breaks the rules:{" "}
+            A page that breaks the rules, or anything else:{" "}
             <Link
               href="/report"
               className="text-coral-strong underline underline-offset-4"

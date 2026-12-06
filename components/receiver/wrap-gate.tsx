@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { ExperienceRenderer } from "@/components/experience/experience-renderer";
 import { ReplyForm } from "@/components/receiver/reply-form";
 import { BirthdayCandle } from "@/components/reveal/birthday-candle";
 import { CopyWishLink } from "@/components/reveal/copy-wish-link";
@@ -57,12 +58,45 @@ export function WrapGate({ content }: { content: PublicWishContent }) {
   }, [unwrapped, fireConfetti]);
 
   if (unwrapped) {
+    const experience = template.experience;
     return (
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: reduceMotion ? 0 : 1 }}
       >
+        {experience ? (
+          <div style={{ backgroundColor: palette.background }}>
+            <ExperienceRenderer
+              experience={experience}
+              content={{
+                wishId: content.id,
+                receiverName: content.receiverName,
+                title: content.title,
+                message: content.message,
+                bonusNote: content.bonusNote,
+                milestoneDate: content.milestoneDate,
+                milestoneLabel: content.milestoneLabel,
+                secretScratchMessage: content.secretScratchMessage,
+                giftVoucherCode: content.giftVoucherCode,
+                category: content.category,
+                palette,
+                photos: content.media.filter((item) => item.kind === "photo"),
+              }}
+            />
+            <div className="mx-auto max-w-2xl px-4 pb-16">
+              <ReplyForm wishId={content.id} palette={palette} />
+              <p className="mt-8 text-center text-xs" style={{ color: palette.muted }}>
+                <Link href={`/report?wish=${content.id}`} className="underline underline-offset-4">
+                  Report this page
+                </Link>
+                <span aria-hidden="true"> · </span>
+                Made with Wishly
+              </p>
+            </div>
+          </div>
+        ) : (
+          <>
         {content.category === "birthday" ? (
           <>
             <button
@@ -175,6 +209,8 @@ export function WrapGate({ content }: { content: PublicWishContent }) {
             Made with Wishly
           </p>
         </RevealExperience>
+          </>
+        )}
       </motion.div>
     );
   }

@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { fillLegal, legalValues, processors } from "@/lib/legal";
+import {
+  legalAddress,
+  legalEffectiveDate,
+  legalEntity,
+  legalValues,
+  processors,
+} from "@/lib/legal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +18,12 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   const values = legalValues();
+  const entity = legalEntity();
+  const address = legalAddress();
+  const effective = legalEffectiveDate();
+  const contact = values["{{CONTACT_EMAIL}}"];
+  const grievance = values["{{GRIEVANCE_EMAIL}}"];
+  const hasContact = contact.length > 0;
 
   return (
     <article className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:py-24">
@@ -21,34 +33,41 @@ export default function PrivacyPage() {
       <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
         What we keep, and what we don&apos;t.
       </h1>
-      <p className="mt-4 text-sm text-ink-muted">
-        Effective {values["{{EFFECTIVE_DATE}}"]}.
-      </p>
-
-      <div className="mt-6 rounded-card border border-hairline bg-sand px-4 py-3">
-        <p className="text-xs leading-relaxed text-ink">
-          <strong className="font-medium">Draft, not legal advice.</strong> This
-          page is written to be honest and readable, and it follows the shape of
-          India&apos;s Digital Personal Data Protection Act, 2023. It has not
-          been reviewed by a lawyer yet. If you need certainty before launch,
-          have it reviewed.
-        </p>
-      </div>
+      {effective ? (
+        <p className="mt-4 text-sm text-ink-muted">Effective {effective}.</p>
+      ) : null}
 
       <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-muted">
         <section>
           <h2 className="font-serif text-2xl italic text-ink">Who we are</h2>
           <p className="mt-2">
-            Wishly is operated by {values["{{LEGAL_ENTITY}}"]}, at{" "}
-            {values["{{REGISTERED_ADDRESS}}"]}. For any privacy question or
-            request, write to{" "}
-            <a
-              className="text-coral-strong underline underline-offset-4"
-              href={`mailto:${values["{{CONTACT_EMAIL}}"]}`}
-            >
-              {values["{{CONTACT_EMAIL}}"]}
-            </a>
-            .
+            Wishly is operated by {entity}
+            {address ? `, at ${address}` : ""}.
+            {hasContact ? (
+              <>
+                {" "}
+                For any privacy question or request, write to{" "}
+                <a
+                  className="text-coral-strong underline underline-offset-4"
+                  href={`mailto:${contact}`}
+                >
+                  {contact}
+                </a>
+                .
+              </>
+            ) : (
+              <>
+                {" "}
+                For any privacy question or request, use{" "}
+                <Link
+                  href="/report"
+                  className="text-coral-strong underline underline-offset-4"
+                >
+                  the report page
+                </Link>
+                .
+              </>
+            )}
           </p>
           <p className="mt-2">
             Under the DPDP Act we act as the Data Fiduciary for the personal data
@@ -167,15 +186,34 @@ export default function PrivacyPage() {
           </p>
           <p className="mt-2">
             There is no account required to make a request. If you created a wish
-            without signing in, use the manage link you saved, or write to{" "}
-            <a
-              className="text-coral-strong underline underline-offset-4"
-              href={`mailto:${values["{{CONTACT_EMAIL}}"]}`}
-            >
-              {values["{{CONTACT_EMAIL}}"]}
-            </a>{" "}
-            and quote the wish link. If you have an account, you can delete
-            wishes from your dashboard at any time, or write to the same address.
+            without signing in, use the manage link you saved.
+            {hasContact ? (
+              <>
+                {" "}
+                If you have an account, you can delete wishes from your dashboard
+                at any time, or write to{" "}
+                <a
+                  className="text-coral-strong underline underline-offset-4"
+                  href={`mailto:${contact}`}
+                >
+                  {contact}
+                </a>{" "}
+                and quote the wish link.
+              </>
+            ) : (
+              <>
+                {" "}
+                If you have an account, you can delete wishes from your dashboard
+                at any time, or{" "}
+                <Link
+                  href="/report"
+                  className="text-coral-strong underline underline-offset-4"
+                >
+                  report the page
+                </Link>{" "}
+                and quote the wish link.
+              </>
+            )}
           </p>
           <p className="mt-2">
             We answer requests within the period the DPDP Act allows. If you are
@@ -190,13 +228,21 @@ export default function PrivacyPage() {
           </h2>
           <p className="mt-2">
             For a complaint about how we handled your data, contact our grievance
-            officer at{" "}
-            <a
-              className="text-coral-strong underline underline-offset-4"
-              href={`mailto:${values["{{GRIEVANCE_EMAIL}}"]}`}
-            >
-              {values["{{GRIEVANCE_EMAIL}}"]}
-            </a>
+            officer
+            {grievance ? (
+              <>
+                {" "}
+                at{" "}
+                <a
+                  className="text-coral-strong underline underline-offset-4"
+                  href={`mailto:${grievance}`}
+                >
+                  {grievance}
+                </a>
+              </>
+            ) : (
+              <> through the report page below</>
+            )}
             . For a page that is harassing someone or shared without consent, use{" "}
             <Link
               href="/report"
@@ -217,12 +263,6 @@ export default function PrivacyPage() {
           </p>
         </section>
       </div>
-
-      <p className="mt-10 text-xs leading-relaxed text-ink-muted">
-        {fillLegal(
-          "This document is a draft for {{LEGAL_ENTITY}} and must be reviewed by a qualified lawyer before launch.",
-        )}
-      </p>
     </article>
   );
 }

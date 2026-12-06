@@ -189,6 +189,47 @@ export function PasswordStep({
           </p>
         </div>
 
+        <div className="rounded-card border border-hairline bg-surface p-5">
+          <span className="block text-xs font-medium text-ink-muted">
+            Unlock ritual (optional)
+          </span>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(
+              [
+                [null, "None"],
+                ["wax-seal", "Wax seal"],
+                ["blow-candles", "Blow candles"],
+                ["light-diyas", "Light 5 diyas"],
+                ["scratch-foil", "Scratch gold foil"],
+              ] as const
+            ).map(([value, label]) => {
+              const active = values.unlockRitual === value;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() =>
+                    form.setValue("unlockRitual", value, { shouldDirty: true })
+                  }
+                  aria-pressed={active}
+                  className={cn(
+                    "min-h-9 rounded-full border px-3 text-xs font-medium transition-colors",
+                    active
+                      ? "border-ink bg-ink text-canvas"
+                      : "border-hairline bg-canvas text-ink hover:bg-hover",
+                  )}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+            A small interactive moment before the password box — break a wax
+            seal, blow out candles, light diyas or scratch gold foil.
+          </p>
+        </div>
+
         {gateMode !== "quiz" ? (
           <div className="space-y-5 rounded-card border border-hairline bg-surface p-5">
             {hasPassword ? (

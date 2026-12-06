@@ -2,6 +2,7 @@ import { HttpError, ok, readJson, route } from "@/lib/api/respond";
 import { isValidMediaKey } from "@/lib/media/validate";
 import { wishRepo } from "@/lib/repos/index";
 import { isManageToken } from "@/lib/security/manage-token";
+import { newContributorToken } from "@/lib/security/contributor-token";
 import { wishByManageToken } from "@/lib/wishes/anonymous";
 import { setWishPassword } from "@/lib/wishes/password";
 import { z } from "zod";
@@ -17,6 +18,11 @@ const publishSchema = z.object({
     .default([]),
   reelTemplateId: z.string().max(60).nullable().default(null),
   musicId: z.string().max(60).nullable().default(null),
+  unlockRitual: z
+    .enum(["wax-seal", "blow-candles", "light-diyas", "scratch-foil"])
+    .nullable()
+    .default(null),
+  allowContributions: z.boolean().default(false),
   hint: z.string().trim().max(80).nullable().default(null),
   password: z.string().min(1).max(128),
 });
@@ -67,6 +73,10 @@ export function POST(
       mediaKeys: input.mediaKeys,
       reelTemplateId: input.reelTemplateId,
       musicId: input.musicId,
+      unlockRitual: input.unlockRitual,
+      ...(input.allowContributions
+        ? { mode: "group" as const, contributorToken: newContributorToken() }
+        : {}),
       status: "published",
     });
 
@@ -81,6 +91,9 @@ export function POST(
         wishId: published.wishId,
         shareUrl: `${origin}/w/${published.wishId}`,
         manageUrl: `${origin}/manage/${token}`,
+        contributorUrl: published.contributorToken
+          ? `${origin}/c/${published.contributorToken}`
+          : null,
         expiresAt: published.expiresAt,
       },
       200,

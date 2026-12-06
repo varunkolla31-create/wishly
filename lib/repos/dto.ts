@@ -31,6 +31,7 @@ export function toSenderWish(wish: Wish): SenderWish {
     quizAnswerIndex: wish.quizAnswerIndex,
     quizWrongToast: wish.quizWrongToast,
     gateMode: wish.gateMode,
+    unlockRitual: wish.unlockRitual,
     reelTemplateId: wish.reelTemplateId,
     music: wish.music,
     mediaKeys: wish.mediaKeys,

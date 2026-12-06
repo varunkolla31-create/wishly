@@ -49,10 +49,19 @@ describe("occasion catalog", () => {
 });
 
 describe("template catalog", () => {
-  it("has unique ids and the eight promised templates", () => {
+  it("has unique ids: 8 classic pages + 4 interactive pages", () => {
     const ids = TEMPLATES.map((template) => template.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toHaveLength(8);
+    expect(ids).toHaveLength(12);
+
+    const interactive = TEMPLATES.filter((template) => template.experience);
+    expect(interactive).toHaveLength(4);
+    expect(interactive.map((template) => template.id).sort()).toEqual([
+      "cake-celebration",
+      "flipbook-keepsake",
+      "love-scrapbook",
+      "starry-bouquet",
+    ]);
   });
 
   it("only uses calm templates for calm content", () => {

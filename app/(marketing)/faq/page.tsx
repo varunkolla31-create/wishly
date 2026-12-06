@@ -47,7 +47,7 @@ const FAQ = [
 ];
 
 export default function FaqPage() {
-  const contact = contactEmail();
+  const contact = contactEmail()?.trim();
 
   return (
     <article className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:py-24">
@@ -87,11 +87,11 @@ export default function FaqPage() {
             </>
           ) : (
             <>
-              The contact address is not configured on this deployment yet.{" "}
+              Use{" "}
               <Link href="/report" className="underline underline-offset-4">
-                The report page
+                the report page
               </Link>{" "}
-              still works for something urgent.
+              for anything urgent or a page that needs taking down.
             </>
           )}
         </p>

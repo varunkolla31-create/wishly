@@ -12,6 +12,17 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
   },
+  /**
+   * Auth lives at /sign-in (Clerk catch-all). /login is a common shorthand in
+   * shared links and bookmarks; redirect it instead of showing a 404, keeping
+   * any ?redirect= / ?redirect_url= query so the handoff still works.
+   */
+  async redirects() {
+    return [
+      { source: "/login", destination: "/sign-in", permanent: false },
+      { source: "/login/:path*", destination: "/sign-in/:path*", permanent: false },
+    ];
+  },
   async headers() {
     const csp = [
       "default-src 'self'",

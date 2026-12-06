@@ -28,6 +28,7 @@ export class FileWishRepo implements WishRepo {
       quizAnswerIndex: null,
       quizWrongToast: null,
       gateMode: "password",
+      unlockRitual: null,
       reelTemplateId: null,
       music: null,
       mediaKeys: [],
