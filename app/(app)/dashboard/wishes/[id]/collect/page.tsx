@@ -45,10 +45,10 @@ export default async function CollectPage({
       <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         Collect
       </p>
-      <h1 className="mt-2 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-2 text-section text-ink">
         Gather {wish.receiverName || "their"} people.
       </h1>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
+      <p className="mt-2 max-w-xl text-caption text-ink-muted">
         {wish.mode === "group"
           ? "Share the link, approve what feels right, and it becomes a memory wall in the reveal."
           : "This wish is solo right now. Create a contributor link to let friends add their own memories."}
@@ -58,7 +58,7 @@ export default async function CollectPage({
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section>
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
               Waiting and approved
             </h2>
             {pending > 0 ? (
@@ -77,7 +77,7 @@ export default async function CollectPage({
           />
           <div className="rounded-card border border-hairline bg-sand p-5">
             <h2 className="text-sm font-medium text-ink">How it works</h2>
-            <ol className="mt-2 space-y-2 text-xs leading-relaxed text-ink-muted">
+            <ol className="mt-2 space-y-2 text-caption text-ink-muted">
               <li>1. Share the contributor link.</li>
               <li>2. Friends add a photo, video, voice note, or message.</li>
               <li>3. You approve, hide, remove, or reorder them.</li>

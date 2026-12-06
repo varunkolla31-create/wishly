@@ -67,10 +67,10 @@ export function CollectStep({
 
   return (
     <div>
-      <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
         Is this just from you?
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+      <p className="mt-2 text-caption text-ink-muted">
         A solo wish is all yours. A group wish gives friends a link to add their
         own photos and notes, which you approve before anything goes live.
       </p>
@@ -92,7 +92,7 @@ export function CollectStep({
             <span className="block text-sm font-medium text-ink">
               Just me
             </span>
-            <span className="mt-1 block text-xs leading-relaxed text-ink-muted">
+            <span className="mt-1 block text-caption text-ink-muted">
               You write everything. Fastest way to send something lovely.
             </span>
           </span>
@@ -118,7 +118,7 @@ export function CollectStep({
               <span className="block text-sm font-medium text-ink">
                 From all of us
               </span>
-              <span className="mt-1 block text-xs leading-relaxed text-ink-muted">
+              <span className="mt-1 block text-caption text-ink-muted">
                 Share a link. Friends add photos, videos, voice notes or messages.
                 You approve and reorder them.
               </span>
@@ -132,7 +132,7 @@ export function CollectStep({
 
       {mode === "group" ? (
         <div className="mt-6 rounded-card border border-hairline bg-surface p-5">
-          <h3 className="text-sm font-medium text-ink">Contributor link</h3>
+          <h3 className="text-body font-semibold text-ink">Contributor link</h3>
           {token ? (
             <>
               <div className="mt-2 flex gap-2">
@@ -153,7 +153,7 @@ export function CollectStep({
                   Copy
                 </button>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-2 text-caption text-ink-muted">
                 Nothing a friend adds is visible to {`them`} until you approve it
                 in Collect.
               </p>

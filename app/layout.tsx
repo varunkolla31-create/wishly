@@ -10,6 +10,8 @@ const inter = Inter({
   display: "swap",
 });
 
+// SF Pro ships per-OS and cannot be bundled, so the sans stack resolves the
+// system Apple face first and falls back to Inter elsewhere.
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",

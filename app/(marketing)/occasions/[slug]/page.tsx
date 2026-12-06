@@ -71,10 +71,10 @@ export default async function OccasionPage({ params }: OccasionPageProps) {
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
               {occasion.tone === "calm" ? "A quieter page" : "Make it a moment"}
             </p>
-            <h1 className="mt-3 font-serif text-5xl italic leading-[1.05] text-ink sm:text-6xl">
+ <h1 className="mt-3 text-hero text-ink">
               {article} {occasion.name.toLowerCase()} wish they can unlock.
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink-muted">
+            <p className="mt-5 text-body text-ink-muted">
               {occasion.blurb}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -134,14 +134,14 @@ export default async function OccasionPage({ params }: OccasionPageProps) {
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Prompts to start you off
             </p>
-            <h2 className="mt-3 font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="mt-3 text-subhead text-ink">
               Not sure what to say?
             </h2>
             <ul className="mt-6 space-y-3">
               {occasion.prompts.map((prompt) => (
                 <li
                   key={prompt}
-                  className="rounded-card border border-hairline bg-surface px-5 py-4 text-sm leading-relaxed text-ink"
+                  className="rounded-card border border-hairline bg-surface px-5 py-4 text-caption text-ink"
                 >
                   {prompt}
                 </li>
@@ -163,7 +163,7 @@ export default async function OccasionPage({ params }: OccasionPageProps) {
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-medium text-canvas">
                     {index + 1}
                   </span>
-                  <p className="pt-1 text-sm leading-relaxed text-ink-muted">
+                  <p className="pt-1 text-caption text-ink-muted">
                     {step}
                   </p>
                 </li>
@@ -182,10 +182,10 @@ export default async function OccasionPage({ params }: OccasionPageProps) {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
               More page looks for this tone
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
+            <p className="mt-2 max-w-xl text-caption text-ink-muted">
               {occasion.tone === "calm"
                 ? `Slow light and no confetti, tuned for ${occasion.name.toLowerCase()}.`
                 : `Warmer, louder looks that still suit ${occasion.name.toLowerCase()}.`}{" "}
@@ -203,7 +203,7 @@ export default async function OccasionPage({ params }: OccasionPageProps) {
           {[defaultTemplate, ...companionTemplates].map((template, index) => (
             <div key={template.id}>
               <TemplateCard template={template} />
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-2 text-caption text-ink-muted">
                 {index === 0
                   ? `${occasion.sample.altTitle} Suits ${occasion.name.toLowerCase()} best.`
                   : `${template.tagline} A quieter alternate for ${occasion.name.toLowerCase()}.`}

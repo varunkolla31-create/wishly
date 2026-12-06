@@ -23,10 +23,10 @@ export function PreviewStep({
 
   return (
     <div>
-      <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
         Exactly what they&apos;ll see.
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+      <p className="mt-2 text-caption text-ink-muted">
         This is the page after unlocking. Before that, they only see the lock
         screen and your hint.
       </p>

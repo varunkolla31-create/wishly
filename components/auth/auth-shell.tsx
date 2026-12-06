@@ -37,10 +37,10 @@ export function AuthShell({
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
             Wish pages, unlocked
           </p>
-          <h1 className="mt-4 font-serif text-5xl italic leading-[1.05] text-ink xl:text-6xl">
+ <h1 className="mt-4 text-hero text-ink">
             {copy.title}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-ink-muted">
+          <p className="mt-5 text-body text-ink-muted">
             {copy.body}
           </p>
         </div>
@@ -56,7 +56,7 @@ export function AuthShell({
             <Logo />
           </div>
           {children}
-          <p className="mt-8 text-center text-xs leading-relaxed text-ink-muted">
+          <p className="mt-8 text-center text-caption text-ink-muted">
             By continuing you agree to our{" "}
             <Link href="/terms" className="underline underline-offset-4 hover:text-ink">
               Terms

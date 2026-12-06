@@ -45,10 +45,10 @@ export default async function CardPage({
         >
           ← Back to the wish
         </Link>
-        <h1 className="mt-3 font-serif text-3xl italic text-ink">
+ <h1 className="mt-3 text-subhead text-ink">
           Print the keepsake card.
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-2 text-caption text-ink-muted">
           A5, black on white. Hand it over with the password written separately.
           The QR still requires the password to open.
         </p>
@@ -60,7 +60,7 @@ export default async function CardPage({
           Wishly
         </p>
 
-        <h2 className="mt-5 font-serif text-3xl italic leading-tight">
+ <h2 className="mt-5 text-subhead">
           {title}
         </h2>
 
@@ -92,7 +92,7 @@ export default async function CardPage({
       </article>
 
       <div className="mt-8 print:hidden">
-        <p className="text-xs leading-relaxed text-ink-muted">
+        <p className="text-caption text-ink-muted">
           Use your browser&apos;s print dialog (Ctrl/Cmd + P) and choose A5 or
           fit-to-page, or download the card as a PNG.
         </p>

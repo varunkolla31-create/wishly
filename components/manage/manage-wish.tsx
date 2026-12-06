@@ -126,8 +126,8 @@ export function ManageWish({
   if (deleted) {
     return (
       <div className="rounded-card border border-hairline bg-surface p-8 text-center">
-        <h1 className="font-serif text-3xl italic text-ink">Deleted.</h1>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
+ <h1 className="text-subhead text-ink">Deleted.</h1>
+        <p className="mx-auto mt-3 max-w-sm text-caption text-ink-muted">
           The wish, its photos, its voice notes and any replies are gone. The
           share link no longer opens anything.
         </p>
@@ -147,7 +147,7 @@ export function ManageWish({
         <span className="inline-flex items-center gap-2 rounded-full bg-sand px-3 py-1.5 text-xs font-semibold capitalize text-ink">
           {details.published ? "Published" : details.status}
         </span>
-        <h1 className="mt-4 font-serif text-3xl italic leading-tight text-ink sm:text-4xl">
+ <h1 className="mt-4 text-subhead text-ink">
           {details.title}
         </h1>
         <p className="mt-2 text-sm text-ink-muted">
@@ -185,7 +185,7 @@ export function ManageWish({
         </dl>
 
         {remaining !== null && remaining <= 7 && remaining >= 0 ? (
-          <p className="mt-4 rounded-media bg-sand px-4 py-3 text-xs leading-relaxed text-ink">
+          <p className="mt-4 rounded-media bg-sand px-4 py-3 text-caption text-ink">
             This wish expires soon. Keep the link somewhere safe, or delete it
             yourself when you&apos;re done.
           </p>
@@ -193,7 +193,7 @@ export function ManageWish({
       </div>
 
       <div className="rounded-card border border-hairline bg-surface p-6">
-        <h2 className="text-sm font-medium text-ink">Share link</h2>
+        <h2 className="text-body font-semibold text-ink">Share link</h2>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input
             readOnly
@@ -211,7 +211,7 @@ export function ManageWish({
             Copy
           </Button>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+        <p className="mt-2 text-caption text-ink-muted">
           {details.hasPassword
             ? "Send the password separately from this link. We can't read it back."
             : "This wish uses a memory quiz instead of a password."}
@@ -327,8 +327,8 @@ export function ManageWish({
       ) : null}
 
       <div className="rounded-card border border-hairline bg-surface p-6">
-        <h2 className="text-sm font-medium text-ink">Delete this wish</h2>
-        <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+        <h2 className="text-body font-semibold text-ink">Delete this wish</h2>
+        <p className="mt-1 text-caption text-ink-muted">
           The page, photos, videos, voice notes, contributions and replies are
           removed. This cannot be undone.
         </p>
@@ -343,7 +343,7 @@ export function ManageWish({
         </Button>
       </div>
 
-      <p className="text-center text-xs leading-relaxed text-ink-muted">
+      <p className="text-center text-caption text-ink-muted">
         Anonymous wishes hold up to {MAX_MEDIA_PER_ANON_WISH} files and{" "}
         {Math.round(MAX_ANON_WISH_BYTES / (1024 * 1024))}MB, and expire{" "}
         {formatDate(details.expiresAt)}. Signing in would keep yours
@@ -355,7 +355,7 @@ export function ManageWish({
         onClose={() => setConfirmOpen(false)}
         title="Delete this wish?"
       >
-        <p className="text-sm leading-relaxed text-ink-muted">
+        <p className="text-caption text-ink-muted">
           {details.title} and everything attached to it will be deleted. This
           cannot be undone.
         </p>

@@ -9,13 +9,14 @@ export const clerkAppearance = {
     colorInputText: "#1C1B1A",
     colorNeutral: "#1C1B1A",
     borderRadius: "9999px",
-    fontFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
+    fontFamily:
+      '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), ui-sans-serif, system-ui, sans-serif',
   },
   elements: {
     rootBox: "w-full",
     cardBox: "w-full shadow-none",
     card: "bg-transparent p-0 shadow-none",
-    headerTitle: "font-serif italic text-3xl text-ink",
+    headerTitle: "text-subhead font-semibold text-ink tracking-[-0.01em]",
     headerSubtitle: "text-ink-muted",
     socialButtonsBlockButton:
       "min-h-12 rounded-full border border-[#EBE5DA] bg-white text-ink",

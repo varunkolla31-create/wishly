@@ -126,10 +126,10 @@ export function PasswordStep({
 
   return (
     <div className="max-w-xl">
-      <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
         Lock it. Make it theirs.
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+      <p className="mt-2 text-caption text-ink-muted">
         Choose how they open it. A password is sent separately from the link; a
         memory quiz asks one question only they can answer.
       </p>
@@ -182,7 +182,7 @@ export function PasswordStep({
             {...form.register("unlockAt")}
             className={`mt-2 ${inputClass} sm:max-w-xs`}
           />
-          <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+          <p className="mt-2 text-caption text-ink-muted">
             Before this time the receiver sees a styled countdown (“Opens at
             midnight…”) instead of the password box. Leave it empty to open
             immediately.
@@ -298,7 +298,7 @@ export function PasswordStep({
                   Suggest a passphrase
                 </button>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-1 text-caption text-ink-muted">
                 At least {MIN_PASSWORD_LENGTH} characters. Avoid names, festival
                 words and anything you use elsewhere.
               </p>
@@ -444,11 +444,11 @@ export function PasswordStep({
         <div className="rounded-card border border-hairline bg-surface p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="max-w-md">
-              <h3 className="flex items-center gap-2 text-sm font-medium text-ink">
+              <h3 className="flex items-center gap-2 text-body font-semibold text-ink">
                 <MonitorPlay aria-hidden="true" className="size-4 text-coral-strong" />
                 Preview as receiver
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-1 text-caption text-ink-muted">
                 Test the exact countdown, password screen and the full 3D /
                 music reveal before you copy the share link.
               </p>

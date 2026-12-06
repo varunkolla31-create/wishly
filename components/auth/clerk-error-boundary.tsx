@@ -31,10 +31,10 @@ export class ClerkErrorBoundary extends Component<Props, State> {
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
           Sign-in
         </p>
-        <h1 className="mt-3 font-serif text-3xl italic text-ink">
+ <h1 className="mt-3 text-subhead text-ink">
           We couldn&apos;t load the sign-in form.
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-3 text-caption text-ink-muted">
           This is usually a temporary connection or Clerk configuration issue.
           Try again, or keep building in the browser.
         </p>

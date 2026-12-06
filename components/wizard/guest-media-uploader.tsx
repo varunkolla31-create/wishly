@@ -84,7 +84,7 @@ export function GuestMediaUploader({
         ) : null}
       </div>
 
-      <p className="text-xs leading-relaxed text-ink-muted">
+      <p className="text-caption text-ink-muted">
         {photos}/{maxPhotos} photos · {videos}/{maxVideos} videos. They stay in
         this browser until you publish, then upload privately with your wish.
       </p>

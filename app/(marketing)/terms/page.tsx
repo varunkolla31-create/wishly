@@ -27,16 +27,16 @@ export default function TermsPage() {
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         Terms
       </p>
-      <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-3 text-section text-ink">
         The short version.
       </h1>
       {effective ? (
         <p className="mt-4 text-sm text-ink-muted">Effective {effective}.</p>
       ) : null}
 
-      <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-muted">
+      <div className="mt-8 space-y-6 text-body text-ink-muted">
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">Who we are</h2>
+ <h2 className="text-card-title text-ink">Who we are</h2>
           <p className="mt-2">
             Wishly is operated by {entity}. By creating or opening a wish you
             agree to these terms. If you do not agree, please do not use the
@@ -45,7 +45,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Early access
           </h2>
           <p className="mt-2">
@@ -59,7 +59,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             What you may put here
           </h2>
           <p className="mt-2">
@@ -79,7 +79,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Passwords and privacy
           </h2>
           <p className="mt-2">
@@ -102,7 +102,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Managing and deleting
           </h2>
           <p className="mt-2">
@@ -114,7 +114,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Reporting a page
           </h2>
           <p className="mt-2">
@@ -130,7 +130,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Music and third-party services
           </h2>
           <p className="mt-2">
@@ -143,7 +143,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Liability and changes
           </h2>
           <p className="mt-2">
@@ -160,7 +160,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">Contact</h2>
+ <h2 className="text-card-title text-ink">Contact</h2>
           <p className="mt-2">
             {hasContact ? (
               <>

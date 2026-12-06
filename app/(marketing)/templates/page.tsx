@@ -31,15 +31,15 @@ export default async function ReelsPage({
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
           3D reels
         </p>
-        <h1 className="mt-3 max-w-3xl font-serif text-5xl italic leading-[1.05] text-ink sm:text-6xl">
+ <h1 className="mt-3 max-w-3xl text-hero text-ink">
           Your photos, in a little world.
         </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
+        <p className="mt-5 max-w-2xl text-body text-ink-muted">
           10 scenes × 15 moods. Browse the catalog to find a look, then open the
           workbench to put your own photos inside it and export a silent 9:16
           reel. Same place, two ways to work.
         </p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
+        <p className="mt-3 max-w-2xl text-caption text-ink-muted">
           The workbench never uploads anything — photos stay in your browser. A
           wish page is different: when you publish it, its photos are stored on
           our servers so the receiver can open it anywhere.
@@ -103,10 +103,10 @@ export default async function ReelsPage({
       <section className="border-t border-hairline bg-sand">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
               Calm is a design decision.
             </h2>
-            <p className="mt-3 max-w-lg text-base leading-relaxed text-ink-muted">
+            <p className="mt-3 max-w-lg text-body text-ink-muted">
               Get well soon, sorry and remembrance pages use the reflective 3D
               scene: slow water, candlelight, no confetti. Because some days need
               a quiet room, not a party.

@@ -20,7 +20,7 @@ const inputClass =
   "min-h-12 w-full rounded-full border border-hairline bg-canvas px-4 text-sm text-ink placeholder:text-ink-muted/70";
 
 const labelClass = "block text-xs font-medium text-ink-muted";
-const hintClass = "mt-1 text-xs leading-relaxed text-ink-muted";
+const hintClass = "mt-1 text-caption text-ink-muted";
 
 interface ContentStepProps {
   form: UseFormReturn<DraftValues>;
@@ -58,7 +58,7 @@ export function ContentStep({
 
   return (
     <div>
-      <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
         Give it the words.
       </h2>
       <p className="mt-2 text-sm text-ink-muted">
@@ -117,7 +117,7 @@ export function ContentStep({
                   rows={8}
                   maxLength={4000}
                   placeholder="Write like you're talking to them."
-                  className="mt-2 min-h-48 w-full rounded-card border border-hairline bg-canvas px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70"
+                  className="mt-2 min-h-48 w-full rounded-card border border-hairline bg-canvas px-4 py-3 text-body text-ink placeholder:text-ink-muted/70"
                 />
                 <div className="mt-1 flex items-center justify-between gap-3">
                   <p className={hintClass}>Line breaks are kept.</p>
@@ -174,7 +174,7 @@ export function ContentStep({
               rows={3}
               maxLength={300}
               placeholder="A hidden message they scratch off with a finger."
-              className="mt-1 w-full rounded-card border border-hairline bg-canvas px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70"
+              className="mt-1 w-full rounded-card border border-hairline bg-canvas px-4 py-3 text-body text-ink placeholder:text-ink-muted/70"
             />
             <div className="mt-1 flex items-center justify-between gap-3">
               <p className={hintClass}>
@@ -204,8 +204,8 @@ export function ContentStep({
         </div>
 
         <div className="rounded-card border border-hairline bg-surface p-5">
-          <h2 className="text-sm font-medium text-ink">Photos, video, voice</h2>
-          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+          <h2 className="text-body font-semibold text-ink">Photos, video, voice</h2>
+          <p className="mt-1 text-caption text-ink-muted">
             Nothing is public. These stay behind the password.
           </p>
           <div className="mt-5">
@@ -221,8 +221,8 @@ export function ContentStep({
         <div className="rounded-card border border-hairline bg-surface p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h2 className="text-sm font-medium text-ink">3D memory reel</h2>
-              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+              <h2 className="text-body font-semibold text-ink">3D memory reel</h2>
+              <p className="mt-1 text-caption text-ink-muted">
                 The reel uses your photos. Drag the preview to explore it.
               </p>
             </div>
@@ -242,7 +242,7 @@ export function ContentStep({
                 receiverName: values.receiverName,
               }}
             />
-            <div className="space-y-3 text-xs leading-relaxed text-ink-muted">
+            <div className="space-y-3 text-caption text-ink-muted">
               <p>
                 {photos.length >= 3
                   ? `${photos.length} photo${photos.length === 1 ? "" : "s"} in the reel.`
@@ -261,8 +261,8 @@ export function ContentStep({
         </div>
 
         <div className="rounded-card border border-hairline bg-surface p-5">
-          <h2 className="text-sm font-medium text-ink">Music</h2>
-          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+          <h2 className="text-body font-semibold text-ink">Music</h2>
+          <p className="mt-1 text-caption text-ink-muted">
             One song plays while they read. Search for it or paste a link —
             choosing another replaces it.
           </p>

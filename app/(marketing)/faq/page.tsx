@@ -54,7 +54,7 @@ export default function FaqPage() {
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         FAQ
       </p>
-      <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-3 text-section text-ink">
         The questions people actually ask.
       </h1>
 
@@ -62,7 +62,7 @@ export default function FaqPage() {
         {FAQ.map((item) => (
           <section key={item.q}>
             <h2 className="text-base font-medium text-ink">{item.q}</h2>
-            <p className="mt-2 text-base leading-relaxed text-ink-muted">
+            <p className="mt-2 text-body text-ink-muted">
               {item.a}
             </p>
           </section>
@@ -70,10 +70,10 @@ export default function FaqPage() {
       </div>
 
       <div className="mt-12 rounded-card border border-hairline bg-sand p-6">
-        <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
           Still stuck?
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-2 text-caption text-ink-muted">
           {contact ? (
             <>
               Write to{" "}

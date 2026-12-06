@@ -398,7 +398,7 @@ export function MemoryCardArt({
 
   return (
     <div
-      className="relative aspect-[9/16] w-full overflow-hidden rounded-card"
+      className="relative aspect-[9/16] w-full overflow-hidden rounded-none"
       style={{
         background: `radial-gradient(120% 75% at 50% 18%, ${template.accent}55 0%, ${template.background} 68%)`,
       }}

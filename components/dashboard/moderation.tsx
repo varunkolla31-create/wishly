@@ -103,8 +103,8 @@ export function ModerationList({
   if (ordered.length === 0) {
     return (
       <div className="rounded-card border border-dashed border-hairline bg-surface px-6 py-14 text-center">
-        <h2 className="font-serif text-3xl italic text-ink">Nothing yet.</h2>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
+ <h2 className="text-subhead text-ink">Nothing yet.</h2>
+        <p className="mx-auto mt-3 max-w-sm text-caption text-ink-muted">
           Share the contributor link above. Anything friends add lands here for
           you to approve.
         </p>
@@ -154,7 +154,7 @@ export function ModerationList({
                 </div>
 
                 {item.text ? (
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink">
+                  <p className="mt-2 whitespace-pre-wrap text-caption text-ink">
                     {item.text}
                   </p>
                 ) : null}
@@ -296,8 +296,8 @@ export function ContributorLinkPanel({
 
   return (
     <section className="rounded-card border border-hairline bg-surface p-5">
-      <h2 className="text-sm font-medium text-ink">Contributor link</h2>
-      <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+      <h2 className="text-body font-semibold text-ink">Contributor link</h2>
+      <p className="mt-1 text-caption text-ink-muted">
         Anyone with this link can add a photo, video, voice note, or message.
         They never need an account, and nothing goes live until you approve it.
       </p>

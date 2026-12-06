@@ -20,10 +20,10 @@ export default function OccasionsPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
             Occasions
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-5xl italic leading-[1.05] text-ink sm:text-6xl">
+ <h1 className="mt-3 max-w-3xl text-hero text-ink">
             For every kind of day.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
+          <p className="mt-5 max-w-2xl text-body text-ink-muted">
             From loud birthdays to the quiet days that need soft light and no
             confetti. Pick an occasion to see its prompts, page looks and 3D reels.
           </p>

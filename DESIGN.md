@@ -44,11 +44,35 @@ Coral and gold are never used as decorative fills for large areas. Remembrance a
 
 ## Typography
 
-- **Instrument Serif italic** — emotional titles, 48–72px, tight leading (`leading-[1.05]`).
-- **Inter** — all UI and body copy. Minimum 16px body on mobile.
-- **Overline** — Inter 12px / 600 / uppercase / `tracking-[0.12em]` / muted.
+Apple type system. Headings are semibold (600) with optical tracking that
+tightens as size grows; body copy is 400 with a slightly negative tracking.
 
-Scale: 12 · 14 · 16 · 20 · 24 · 32 · 48 · 64 · 72.
+`--font-sans` resolves `-apple-system` / `BlinkMacSystemFont` first, so Apple
+platforms render SF Pro, and falls back to Inter (via `--font-inter`) elsewhere.
+SF Pro cannot be bundled — Apple's licence forbids redistribution.
+
+| Token | Element | Size | Weight | Line height | Tracking |
+|---|---|---|---|---|---|
+| `text-hero` | Hero headline | 56 → 80px (`clamp`) | 600 | 1.06 | -0.022em |
+| `text-section` | Section title (h2) | 40 → 48px | 600 | 1.1 | -0.018em |
+| `text-subhead` | Subheading (h3) | 28 → 32px | 600 | 1.15 | -0.01em |
+| `text-card-title` | Card / tile title (h4) | 21 → 24px | 600 | 1.2 | 0.005em |
+| `text-body` | Body copy | 17px | 400 | 1.47 | -0.022em |
+| `text-caption` | Small / caption | 13px | 400 | 1.33 | -0.01em |
+
+Tokens live in `app/globals.css` under `@theme inline`, with each size carrying
+`--text-*--line-height` and `--text-*--letter-spacing`. `h1`–`h4`, `body`,
+`small` and `figcaption` also get the matching defaults in `@layer base`, so a
+bare heading is already correct and a component only opts into a different tier.
+
+- **Instrument Serif italic** is reserved for the receiver experience — the
+  cinematic reveal, lock screen, keepsake and the marketing preview of those
+  moments. Sender surfaces (landing, marketing, dashboard, wizard, auth) use the
+  Apple sans scale above.
+- **Overline** — 12px / 600 / uppercase / `tracking-[0.12em]` / muted.
+- **Minimum 16px body on mobile.**
+
+Scale: 13 · 17 · 21 · 24 · 28 · 32 · 40 · 48 · 56 · 64 · 80.
 
 ## Shape and spacing
 
@@ -56,6 +80,8 @@ Scale: 12 · 14 · 16 · 20 · 24 · 32 · 48 · 64 · 72.
 - Buttons, inputs, chips: pill (`rounded-full`).
 - Cards: 24px (`rounded-card`).
 - Media tiles: 16px (`rounded-media`).
+- **3D reel surfaces** (catalog art, reel preview, picker tile, poster): square
+  (`rounded-none`) — the reel is a video frame, not a card.
 - Play buttons and avatars: circles.
 
 ## Elevation

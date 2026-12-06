@@ -66,7 +66,7 @@ export function MemoryPoster({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`block aspect-[9/16] w-full rounded-card bg-[#0B1418] object-cover ${className ?? ""}`}
+      className={`block aspect-[9/16] w-full rounded-none bg-[#0B1418] object-cover ${className ?? ""}`}
     />
   );
 }

@@ -80,7 +80,7 @@ export function MemoryWorkbench() {
       <div className="space-y-5">
         <div className="rounded-card border border-hairline bg-surface p-5">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-medium text-ink">Photos</h2>
+            <h2 className="text-body font-semibold text-ink">Photos</h2>
             <span className="text-xs text-ink-muted">
               {photos.length > 0
                 ? `${photos.length}/10 uploaded`
@@ -113,7 +113,7 @@ export function MemoryWorkbench() {
               </button>
             ) : null}
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+          <p className="mt-2 text-caption text-ink-muted">
             This workbench keeps your photos in this browser tab. Nothing is
             uploaded and nothing is saved — close or refresh and they are gone.
             To send a reel to someone,{" "}

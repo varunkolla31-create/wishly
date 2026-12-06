@@ -103,7 +103,7 @@ const EMPTY_DRAFT: GuestDraft = {
 const inputClass =
   "min-h-12 w-full rounded-full border border-hairline bg-canvas px-4 text-sm text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral";
 const labelClass = "block text-xs font-medium text-ink-muted";
-const hintClass = "mt-1 text-xs leading-relaxed text-ink-muted";
+const hintClass = "mt-1 text-caption text-ink-muted";
 
 export function GuestWizard({
   initialTemplateId,
@@ -604,10 +604,10 @@ export function GuestWizard({
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
             Create a wish
           </p>
-          <h1 className="mt-2 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-2 text-section text-ink">
             Try it before you sign up.
           </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted">
+          <p className="mt-3 max-w-xl text-caption text-ink-muted">
             Build the whole thing here. Publish instantly with a link — no
             sign-in needed — or sign in to save it to your dashboard.
           </p>
@@ -714,10 +714,10 @@ export function GuestWizard({
 
         {step === 2 ? (
           <div>
-            <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
               Add photos or videos.
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
+            <p className="mt-2 max-w-xl text-caption text-ink-muted">
               Put your memories inside{" "}
               <span className="font-medium text-ink">
                 {selectedReel?.name ?? "your 3D reel"}
@@ -726,7 +726,7 @@ export function GuestWizard({
               plays in the 3D scene, and the full video opens on the reveal
               page.
             </p>
-            <p className="mt-2 max-w-xl rounded-media bg-sand px-3 py-2 text-xs leading-relaxed text-ink">
+            <p className="mt-2 max-w-xl rounded-media bg-sand px-3 py-2 text-caption text-ink">
               Your photos are uploaded to Wishly&apos;s servers when you
               publish, so the receiver can open the wish anywhere. Until then
               they stay in this browser.
@@ -747,10 +747,10 @@ export function GuestWizard({
             <div className="mt-6 rounded-card border border-hairline bg-surface p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-medium text-ink">
+                  <h3 className="text-body font-semibold text-ink">
                     3D reel preview
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                  <p className="mt-1 text-caption text-ink-muted">
                     Drag the scene to move through it.
                   </p>
                 </div>
@@ -773,11 +773,11 @@ export function GuestWizard({
                     }}
                   />
                 ) : (
-                  <div className="flex aspect-[9/16] w-full items-center justify-center rounded-card border border-dashed border-hairline bg-[#0B1418] p-4 text-center text-xs leading-relaxed text-white/60">
+                  <div className="flex aspect-[9/16] w-full items-center justify-center rounded-card border border-dashed border-hairline bg-[#0B1418] p-4 text-center text-caption text-white/60">
                     Add a photo or video to see your reel.
                   </div>
                 )}
-                <div className="space-y-2 text-xs leading-relaxed text-ink-muted">
+                <div className="space-y-2 text-caption text-ink-muted">
                   <p>
                     {reelPhotos.length > 0
                       ? `${reelPhotos.length} ${reelPhotos.length === 1 ? "memory" : "memories"} in the reel.`
@@ -796,7 +796,7 @@ export function GuestWizard({
 
         {step === 1 ? (
           <div>
-            <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
               Give it the words.
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
@@ -850,7 +850,7 @@ export function GuestWizard({
                   onChange={(event) => update("message", event.target.value.slice(0, 4000))}
                   rows={8}
                   placeholder="Write like you're talking to them."
-                  className="mt-2 min-h-48 w-full rounded-card border border-hairline bg-canvas px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70"
+                  className="mt-2 min-h-48 w-full rounded-card border border-hairline bg-canvas px-4 py-3 text-body text-ink placeholder:text-ink-muted/70"
                 />
                 <div className="mt-1 flex justify-between">
                   <p className={hintClass}>Line breaks are kept.</p>
@@ -906,7 +906,7 @@ export function GuestWizard({
                   }
                   rows={3}
                   placeholder="Something they scratch to reveal."
-                  className="mt-1 w-full rounded-card border border-hairline bg-canvas px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70"
+                  className="mt-1 w-full rounded-card border border-hairline bg-canvas px-4 py-3 text-body text-ink placeholder:text-ink-muted/70"
                 />
                 <p className={hintClass}>
                   Hidden behind shimmering gold foil on the reveal page.
@@ -950,7 +950,7 @@ export function GuestWizard({
 
         {step === 4 ? (
           <div>
-            <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
               Lock it.
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
@@ -1177,14 +1177,14 @@ export function GuestWizard({
               <div className="rounded-card border border-hairline bg-canvas p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="max-w-md">
-                    <h3 className="flex items-center gap-2 text-sm font-medium text-ink">
+                    <h3 className="flex items-center gap-2 text-body font-semibold text-ink">
                       <MonitorPlay
                         aria-hidden="true"
                         className="size-4 text-coral-strong"
                       />
                       Preview as receiver
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                    <p className="mt-1 text-caption text-ink-muted">
                       Test the countdown, password screen and the full 3D /
                       music reveal before publishing.
                     </p>
@@ -1247,13 +1247,13 @@ export function GuestWizard({
       </div>
 
       {step === STEPS.length - 1 && !canSubmit ? (
-        <p className="mt-6 rounded-media bg-sand px-4 py-3 text-xs leading-relaxed text-ink-muted">
+        <p className="mt-6 rounded-media bg-sand px-4 py-3 text-caption text-ink-muted">
           Set a password of at least {MIN_PASSWORD_LENGTH} characters (or finish
           the memory quiz) to enable the publish button.
         </p>
       ) : null}
       {step === STEPS.length - 1 && canSubmit && !contentReady ? (
-        <p className="mt-6 rounded-media bg-sand px-4 py-3 text-xs leading-relaxed text-ink-muted">
+        <p className="mt-6 rounded-media bg-sand px-4 py-3 text-caption text-ink-muted">
           Add a name or title and a message in the Words step, then publish.
         </p>
       ) : null}

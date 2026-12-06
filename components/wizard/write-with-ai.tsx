@@ -139,7 +139,7 @@ export function WriteWithAi({
                 <Sparkles aria-hidden="true" className="size-3.5" />
                 Write with AI
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-1 text-caption text-ink-muted">
                 Tell it the details. It writes three options you can edit.
               </p>
             </div>
@@ -163,7 +163,7 @@ export function WriteWithAi({
             rows={2}
             maxLength={1000}
             placeholder="Tell AI who this is for or share a memory (e.g., 'To my love on our 2nd anniversary')..."
-            className="mt-3 w-full rounded-media border border-hairline bg-canvas px-3 py-2.5 text-xs leading-relaxed text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            className="mt-3 w-full rounded-media border border-hairline bg-canvas px-3 py-2.5 text-body text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
           />
 
           <input

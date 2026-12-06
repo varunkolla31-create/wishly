@@ -13,10 +13,10 @@ export default function NotFound() {
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         404
       </p>
-      <h1 className="mt-4 font-serif text-5xl italic leading-[1.05] sm:text-6xl">
+ <h1 className="mt-4 text-hero">
         This page isn&apos;t here.
       </h1>
-      <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-ink-muted">
+      <p className="mx-auto mt-4 max-w-md text-body text-ink-muted">
         The link may be incomplete, or the wish may have been deleted or
         expired. If someone sent you this address, ask them for the full link —
         it&apos;s easy to clip a few characters when copying.

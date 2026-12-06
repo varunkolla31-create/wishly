@@ -43,10 +43,10 @@ export function TemplateStep({
 
   return (
     <div>
-      <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
         Pick your 3D reel.
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+      <p className="mt-2 text-caption text-ink-muted">
         This is the main event: your photos become a moving 3D scene. The page
         look follows your occasion automatically.
       </p>

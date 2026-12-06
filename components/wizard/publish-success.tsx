@@ -127,10 +127,10 @@ export function PublishSuccess({
           Published
         </span>
 
-        <h1 className="mt-4 font-serif text-4xl italic leading-tight text-ink">
+ <h1 className="mt-4 text-section text-ink">
           It&apos;s live.
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-2 text-caption text-ink-muted">
           Send the link and the password separately. That little bit of friction
           is the point.
         </p>
@@ -215,7 +215,7 @@ export function PublishSuccess({
             <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-coral-strong">
               Save this manage link
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-ink">
+            <p className="mt-1 text-caption text-ink">
               You published without signing in, so this link is the only way
               back. It can view the wish and delete it — and we can&apos;t show
               it again.
@@ -408,7 +408,7 @@ export function PublishSuccess({
           )}
           <div>
             <p className="text-sm font-medium text-ink">Scan to open</p>
-            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-1 text-caption text-ink-muted">
               Works from a printed card or another phone. The password is still
               required.
             </p>

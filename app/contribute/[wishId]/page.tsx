@@ -31,10 +31,10 @@ export default async function ContributeByWishPage({
         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
           Wishly
         </p>
-        <h1 className="mt-4 font-serif text-3xl italic leading-tight text-ink">
+ <h1 className="mt-4 text-subhead text-ink">
           This page isn&apos;t collecting notes.
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-3 text-caption text-ink-muted">
           The sender is keeping this one solo. If you have the link and password,
           you can still open the wish.
         </p>

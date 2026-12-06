@@ -12,10 +12,10 @@ export default function OfflinePage() {
       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
         Wishly
       </p>
-      <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink">
+ <h1 className="mt-3 text-section text-ink">
         You&apos;re offline.
       </h1>
-      <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
+      <p className="mt-3 max-w-sm text-caption text-ink-muted">
         The page you were opening needs a connection. Reconnect and try again —
         your wish isn&apos;t going anywhere.
       </p>

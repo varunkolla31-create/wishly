@@ -35,7 +35,7 @@ export default async function DashboardPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
             Dashboard
           </p>
-          <h1 className="mt-2 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-2 text-section text-ink">
             Welcome back, {firstName}.
           </h1>
           <p className="mt-2 text-sm text-ink-muted">
@@ -49,10 +49,10 @@ export default async function DashboardPage() {
 
       {wishes.length === 0 ? (
         <div className="mt-10 rounded-card border border-dashed border-hairline bg-surface px-6 py-16 text-center">
-          <h2 className="font-serif text-3xl italic text-ink">
+ <h2 className="text-subhead text-ink">
             No wishes yet.
           </h2>
-          <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-3 max-w-sm text-caption text-ink-muted">
             Start a draft, add the words and the photos, then send the link with
             a password they can use to open it.
           </p>

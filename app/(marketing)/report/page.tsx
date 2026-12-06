@@ -25,10 +25,10 @@ export default async function ReportPage({
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         Report
       </p>
-      <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-3 text-section text-ink">
         Report a page.
       </h1>
-      <p className="mt-5 text-base leading-relaxed text-ink-muted">
+      <p className="mt-5 text-body text-ink-muted">
         If a wish page is harassing, impersonating someone, or sharing content
         without consent, tell us. Include the link if you have it.
       </p>
