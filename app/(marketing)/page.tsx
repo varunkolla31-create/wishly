@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Lock, PlayCircle } from "lucide-react";
+import { Lock } from "lucide-react";
 import { OccasionGrid } from "@/components/marketing/occasion-grid";
 import { CalmWishPreview } from "@/components/marketing/calm-wish-preview";
+import { DemoSwitcher } from "@/components/marketing/demo-switcher";
 import { TemplatePreview } from "@/components/marketing/template-preview";
 import { TrustStrip } from "@/components/marketing/trust-strip";
 import { MemoryPreview } from "@/src/components/three-memory/memory-preview";
@@ -11,6 +12,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { OCCASIONS } from "@/lib/catalog/occasions";
 import { getTemplate } from "@/lib/catalog/templates";
 import type { TemplateDefinition } from "@/lib/catalog/types";
+import { FEATURED_DEMO_IDS, getDemoWish } from "@/lib/demo/wishes";
 import { t } from "@/lib/i18n";
 
 function requireTemplate(id: string): TemplateDefinition {
@@ -53,6 +55,10 @@ const HOW_IT_WORKS = [
 ];
 
 export default function LandingPage() {
+  const featuredDemos = FEATURED_DEMO_IDS.map((id) => getDemoWish(id)).filter(
+    (demo): demo is NonNullable<typeof demo> => demo !== null,
+  );
+
   return (
     <>
       <section className="relative overflow-hidden">
@@ -83,16 +89,14 @@ export default function LandingPage() {
             <p className="mt-5 text-sm text-ink-muted">
               Free while in early access. The receiver never signs in.
             </p>
-            <Link
-              href="/w/demo-midnight"
-              className="mt-4 inline-flex items-center gap-2 rounded-full border border-hairline bg-transparent px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:bg-hover hover:text-ink"
-            >
-              <PlayCircle aria-hidden="true" className="size-3.5" />
-              Try live demo
-              <span className="rounded-full bg-gold/25 px-1.5 py-0.5 text-[10px] font-semibold text-ink">
-                Password: midnight
-              </span>
-            </Link>
+            <DemoSwitcher
+              demos={featuredDemos.map((demo) => ({
+                id: demo.id,
+                label: demo.demoLabel ?? demo.title,
+                blurb: demo.demoBlurb ?? "A private wish you can open right now.",
+                password: demo.password,
+              }))}
+            />
             <TrustStrip className="mt-4" align="start" />
           </div>
 

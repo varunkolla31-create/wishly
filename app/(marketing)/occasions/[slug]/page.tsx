@@ -6,6 +6,7 @@ import { TemplateCard } from "@/components/marketing/template-card";
 import { TemplatePreview } from "@/components/marketing/template-preview";
 import { ButtonLink } from "@/components/ui/button";
 import { getOccasion, OCCASIONS } from "@/lib/catalog/occasions";
+import { demoWishesFor } from "@/lib/demo/wishes";
 import { getTemplate, TEMPLATES } from "@/lib/catalog/templates";
 import type { TemplateDefinition } from "@/lib/catalog/types";
 import { pageMetadata } from "@/lib/seo";
@@ -45,6 +46,7 @@ export default async function OccasionPage({ params }: OccasionPageProps) {
 
   const defaultTemplate = requireTemplate(occasion.defaultTemplateId);
   const article = /^[aeiou]/i.test(occasion.name) ? "An" : "A";
+  const demos = demoWishesFor(occasion.slug);
   const companionTemplates = TEMPLATES.filter(
     (template) =>
       template.id !== defaultTemplate.id && template.tone === defaultTemplate.tone,
@@ -92,6 +94,34 @@ export default async function OccasionPage({ params }: OccasionPageProps) {
               <p className="mt-5 text-sm text-ink-muted">
                 Calm motion, soft colors, no confetti.
               </p>
+            ) : null}
+
+            {demos.length > 0 ? (
+              <div className="mt-6 rounded-card border border-hairline bg-sand px-4 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                  Open a live demo first
+                </p>
+                <ul className="mt-2 space-y-2">
+                  {demos.map((demo) => (
+                    <li key={demo.id}>
+                      <Link
+                        href={`/w/${demo.id}`}
+                        className="flex flex-wrap items-center gap-2 text-sm text-ink transition-colors hover:text-coral-strong"
+                      >
+                        <span className="font-medium underline underline-offset-4">
+                          {demo.demoLabel ?? demo.title}
+                        </span>
+                        <span className="text-caption text-ink-muted">
+                          {demo.demoBlurb}
+                        </span>
+                        <span className="rounded-full bg-gold/25 px-1.5 py-0.5 text-[10px] font-semibold text-ink">
+                          Password: {demo.password}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : null}
           </div>
 
