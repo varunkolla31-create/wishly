@@ -111,8 +111,8 @@ export function ContributorForm({
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-sand">
           <Check aria-hidden="true" className="size-5 text-success" />
         </span>
-        <h2 className="mt-4 font-serif text-3xl italic text-ink">Thank you.</h2>
-        <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-muted">
+ <h2 className="mt-4 text-subhead text-ink">Thank you.</h2>
+        <p className="mx-auto mt-2 max-w-sm text-caption text-ink-muted">
           Your memory is with the person making this. They&apos;ll approve it
           before {who} sees anything.
         </p>
@@ -137,10 +137,10 @@ export function ContributorForm({
       onSubmit={submit}
       className="rounded-card border border-hairline bg-surface p-6 shadow-soft sm:p-8"
     >
-      <h1 className="font-serif text-3xl italic leading-tight text-ink sm:text-4xl">
+ <h1 className="text-subhead text-ink">
         Add to {who}&apos;s {occasionName.toLowerCase()} page.
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+      <p className="mt-2 text-caption text-ink-muted">
         No account needed. Add a photo, a short video, a voice note, or a few
         words.
       </p>
@@ -209,7 +209,7 @@ export function ContributorForm({
               onChange={(event) => setText(event.target.value)}
               rows={4}
               maxLength={500}
-              className="mt-1 w-full rounded-media border border-hairline bg-canvas p-4 text-base leading-relaxed text-ink"
+              className="mt-1 w-full rounded-media border border-hairline bg-canvas p-4 text-body text-ink"
             />
             <p className="mt-1 text-xs text-ink-muted">
               {500 - text.length} characters left

@@ -31,10 +31,10 @@ export default async function ManagePage({
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         Private manage page
       </p>
-      <h1 className="mt-2 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-2 text-section text-ink">
         Your wish, kept here.
       </h1>
-      <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-muted">
+      <p className="mt-3 max-w-lg text-caption text-ink-muted">
         This page is for you only. Save the link — anyone with it can delete the
         wish.
       </p>

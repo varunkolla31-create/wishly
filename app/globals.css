@@ -36,6 +36,15 @@
   --hairline: #262626;
 }
 
+/*
+ * Apple type system. Heading weights and tracking come from the display
+ * scale: 600, negative tracking that tightens as size grows.
+ *
+ * SF Pro cannot be bundled (Apple's licence forbids redistribution), so the
+ * stack asks for the real system face on Apple platforms and falls back to
+ * Inter everywhere else. Metrics are close enough that the clamp() sizes and
+ * tracking below hold on both.
+ */
 @theme inline {
   --color-canvas: var(--canvas);
   --color-sand: var(--sand);
@@ -55,8 +64,41 @@
   --color-error: var(--error);
   --color-warning: var(--warning);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* -apple-system / BlinkMacSystemFont resolve to SF Pro on Apple platforms;
+     Inter is the cross-platform fallback. */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  /*
+   * Type scale. Each size carries its line-height and tracking so a bare
+   * `text-hero` / `text-section` / `text-card-title` already matches the
+   * spec — tracking tightens as the size grows.
+   */
+  --text-hero: clamp(3.5rem, 1.9rem + 6.4vw, 5rem); /* 56 → 80px */
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.022em;
+
+  --text-section: clamp(2.5rem, 1.6rem + 3.6vw, 3rem); /* 40 → 48px */
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.018em;
+
+  --text-subhead: clamp(1.75rem, 1.35rem + 1.6vw, 2rem); /* 28 → 32px */
+  --text-subhead--line-height: 1.15;
+  --text-subhead--letter-spacing: -0.01em;
+
+  --text-card-title: clamp(1.3125rem, 1.15rem + 0.65vw, 1.5rem); /* 21 → 24px */
+  --text-card-title--line-height: 1.2;
+  --text-card-title--letter-spacing: 0.005em;
+
+  --text-body: 1.0625rem; /* 17px */
+  --text-body--line-height: 1.47;
+  --text-body--letter-spacing: -0.022em;
+
+  --text-caption: 0.8125rem; /* 13px, inside the 12–14 band */
+  --text-caption--line-height: 1.33;
+  --text-caption--letter-spacing: -0.01em;
 
   --radius-card: 24px;
   --radius-media: 16px;
@@ -81,8 +123,54 @@
   body {
     background-color: var(--canvas);
     color: var(--ink);
+    font-weight: 400;
+    letter-spacing: -0.022em;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+  }
+
+  /*
+   * Heading defaults follow the display scale: semibold, optical tracking that
+   * tightens with size. Element-level so a heading never has to opt in, and
+   * any component can still override with a size utility.
+   */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+  }
+
+  h2 {
+    font-size: var(--text-section);
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+  }
+
+  h3 {
+    font-size: var(--text-subhead);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  h4 {
+    font-size: var(--text-card-title);
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+  }
+
+  small,
+  figcaption {
+    font-size: var(--text-caption);
+    line-height: 1.33;
+    letter-spacing: -0.01em;
   }
 
   :focus-visible {

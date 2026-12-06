@@ -56,11 +56,11 @@ export function AiIdeaPanel({
     <div className="rounded-card border border-hairline bg-surface p-5">
       <div className="flex items-center gap-2">
         <Sparkles aria-hidden="true" className="size-4 text-coral-strong" />
-        <h3 className="text-sm font-medium text-ink">
+        <h3 className="text-body font-semibold text-ink">
           Need a starting point?
         </h3>
       </div>
-      <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+      <p className="mt-1 text-caption text-ink-muted">
         Tell us who it&apos;s for and we&apos;ll suggest a few openers.
         {tone === "calm" ? " Kept gentle for this occasion." : ""}
       </p>
@@ -103,7 +103,7 @@ export function AiIdeaPanel({
               <button
                 type="button"
                 onClick={() => onPick(idea)}
-                className="w-full rounded-media border border-hairline bg-canvas px-3 py-2.5 text-left text-sm leading-relaxed text-ink transition-colors hover:bg-hover"
+                className="w-full rounded-media border border-hairline bg-canvas px-3 py-2.5 text-left text-caption text-ink transition-colors hover:bg-hover"
               >
                 {idea}
                 <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.12em] text-coral-strong">

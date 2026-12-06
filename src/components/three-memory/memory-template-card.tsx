@@ -44,7 +44,7 @@ export function MemoryTemplateCard({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Live 3D preview of ${template.name}`}
-        className="group relative block w-full overflow-hidden rounded-card text-left ring-1 ring-black/5 transition duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+        className="group relative block w-full overflow-hidden rounded-none text-left ring-1 ring-black/5 transition duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
       >
         <MemoryCardArt template={template} photos={photos} />
         <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/25 group-hover:opacity-100">
@@ -54,8 +54,8 @@ export function MemoryTemplateCard({
         </span>
       </button>
       <div className="mt-3 flex flex-1 flex-col">
-        <h3 className="text-sm font-medium text-ink">{template.name}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+        <h3 className="text-body font-semibold text-ink">{template.name}</h3>
+        <p className="mt-1 text-caption text-ink-muted">
           {template.tagline}
         </p>
         <div className="mt-auto flex flex-wrap gap-2 pt-3">
@@ -105,10 +105,10 @@ export function MemoryTemplateCard({
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
                   3D memory reel
                 </p>
-                <h2 className="mt-2 font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="mt-2 text-subhead text-ink">
                   {template.name}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                <p className="mt-2 text-caption text-ink-muted">
                   {template.description}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-1.5">

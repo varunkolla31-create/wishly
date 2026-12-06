@@ -42,7 +42,7 @@ export function NotifyMeForm() {
     return (
       <p
         role="status"
-        className="rounded-media bg-sand px-4 py-3 text-sm leading-relaxed text-ink"
+        className="rounded-media bg-sand px-4 py-3 text-caption text-ink"
       >
         Saved. We&apos;ll write once when paid plans are ready — nothing else.
         You can ask us to remove your address any time.
@@ -71,7 +71,7 @@ export function NotifyMeForm() {
         </Button>
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-ink-muted">
+      <label className="flex items-start gap-2.5 text-caption text-ink-muted">
         <input
           type="checkbox"
           checked={consent}

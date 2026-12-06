@@ -45,10 +45,10 @@ export default function PricingPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
           Pricing
         </p>
-        <h1 className="mt-3 font-serif text-5xl italic leading-[1.05] text-ink sm:text-6xl">
+ <h1 className="mt-3 text-hero text-ink">
           Free while we&apos;re building.
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-ink-muted">
+        <p className="mt-5 text-body text-ink-muted">
           Wishly is in early access. Creating, publishing and opening wish pages
           costs nothing right now, and there is no card to add.
         </p>
@@ -83,7 +83,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <ul className="relative mt-6 space-y-3 border-t border-ink/10 pt-5 text-sm leading-relaxed text-ink dark:border-white/10">
+          <ul className="relative mt-6 space-y-3 border-t border-ink/10 pt-5 text-caption text-ink dark:border-white/10">
             {EARLY_ACCESS_FEATURES.map((feature) => (
               <li key={feature} className="flex items-start gap-2.5">
                 <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-coral-strong/10 text-coral-strong">
@@ -100,7 +100,7 @@ export default function PricingPage() {
         </div>
       </Reveal>
 
-      <p className="mt-6 text-sm leading-relaxed text-ink-muted">
+      <p className="mt-6 text-caption text-ink-muted">
         {billingEnabled
           ? "Paid plans are being finalised. Nothing on this page charges you."
           : "When paid plans arrive, early-access wishes will stay free. Billing is not part of this release."}
@@ -110,10 +110,10 @@ export default function PricingPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
           What&apos;s planned
         </p>
-        <h2 className="mt-3 font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="mt-3 text-subhead text-ink">
           Nothing here is for sale yet.
         </h2>
-        <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
+        <p className="mt-3 max-w-xl text-body text-ink-muted">
           These are the ideas we are working towards. None of them is built, and
           nothing is charged today — they are listed so you know roughly where
           this is going.
@@ -126,7 +126,7 @@ export default function PricingPage() {
               className="rounded-card border border-hairline bg-surface px-5 py-4"
             >
               <p className="text-sm font-medium text-ink">{item.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+              <p className="mt-1 text-caption text-ink-muted">
                 {item.body}
               </p>
               <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-warning">
@@ -140,7 +140,7 @@ export default function PricingPage() {
           <h3 className="text-sm font-medium text-ink">
             Want a note when it&apos;s ready?
           </h3>
-          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-1 text-caption text-ink-muted">
             One email, when paid plans actually exist. No newsletter.
           </p>
           <div className="mt-4">

@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         Privacy
       </p>
-      <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-3 text-section text-ink">
         What we keep, and what we don&apos;t.
       </h1>
       <p className="mt-4 text-sm text-ink-muted">
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       </p>
 
       <div className="mt-6 rounded-card border border-hairline bg-sand px-4 py-3">
-        <p className="text-xs leading-relaxed text-ink">
+        <p className="text-caption text-ink">
           <strong className="font-medium">Draft, not legal advice.</strong> This
           page is written to be honest and readable, and it follows the shape of
           India&apos;s Digital Personal Data Protection Act, 2023. It has not
@@ -35,9 +35,9 @@ export default function PrivacyPage() {
         </p>
       </div>
 
-      <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-muted">
+      <div className="mt-8 space-y-6 text-body text-ink-muted">
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">Who we are</h2>
+ <h2 className="text-card-title text-ink">Who we are</h2>
           <p className="mt-2">
             Wishly is operated by {values["{{LEGAL_ENTITY}}"]}, at{" "}
             {values["{{REGISTERED_ADDRESS}}"]}. For any privacy question or
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             What we store
           </h2>
           <p className="mt-2">
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             How long we keep it
           </h2>
           <p className="mt-2">
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Where it is stored
           </h2>
           <p className="mt-2">
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
                 <p className="text-sm font-medium text-ink">
                   {processor.name}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                <p className="mt-1 text-caption text-ink-muted">
                   {processor.purpose}. {processor.data}.
                 </p>
                 <p className="mt-1 text-xs text-ink-muted">
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Music and third-party content
           </h2>
           <p className="mt-2">
@@ -147,7 +147,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Children and minors
           </h2>
           <p className="mt-2">
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">Your rights</h2>
+ <h2 className="text-card-title text-ink">Your rights</h2>
           <p className="mt-2">
             You can ask for a copy of your data, correction of it, or its
             deletion. You can also nominate someone to exercise these rights on
@@ -185,7 +185,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">
+ <h2 className="text-card-title text-ink">
             Grievance contact
           </h2>
           <p className="mt-2">
@@ -209,7 +209,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl italic text-ink">Changes</h2>
+ <h2 className="text-card-title text-ink">Changes</h2>
           <p className="mt-2">
             If this policy changes in a way that matters, we will update the date
             at the top and, for significant changes, tell signed-in senders by
@@ -218,7 +218,7 @@ export default function PrivacyPage() {
         </section>
       </div>
 
-      <p className="mt-10 text-xs leading-relaxed text-ink-muted">
+      <p className="mt-10 text-caption text-ink-muted">
         {fillLegal(
           "This document is a draft for {{LEGAL_ENTITY}} and must be reviewed by a qualified lawyer before launch.",
         )}

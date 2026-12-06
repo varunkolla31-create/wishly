@@ -292,7 +292,7 @@ export function WishWizard({
           >
             ← Dashboard
           </Link>
-          <h1 className="mt-2 truncate font-serif text-3xl italic leading-tight text-ink sm:text-4xl">
+ <h1 className="mt-2 truncate text-subhead text-ink">
             {values.title || wish.title || "A new wish"}
           </h1>
           <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">

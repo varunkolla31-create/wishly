@@ -227,7 +227,7 @@ export function WishActions({
         onClose={() => setDeleteOpen(false)}
         title="Delete this wish?"
       >
-        <p className="text-sm leading-relaxed text-ink-muted">
+        <p className="text-caption text-ink-muted">
           The link, photos, voice notes and replies go with it. This cannot be
           undone.
         </p>

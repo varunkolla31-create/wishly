@@ -199,7 +199,7 @@ export function MemoryPreview({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-card bg-[#0B1418]",
+        "relative overflow-hidden rounded-none bg-[#0B1418]",
         className,
       )}
     >

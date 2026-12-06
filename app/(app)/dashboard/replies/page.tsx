@@ -29,7 +29,7 @@ export default async function RepliesPage() {
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         Replies
       </p>
-      <h1 className="mt-2 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-2 text-section text-ink">
         What they sent back.
       </h1>
       <p className="mt-2 text-sm text-ink-muted">
@@ -38,10 +38,10 @@ export default async function RepliesPage() {
 
       {replies.length === 0 ? (
         <div className="mt-10 rounded-card border border-dashed border-hairline bg-surface px-6 py-16 text-center">
-          <h2 className="font-serif text-3xl italic text-ink">
+ <h2 className="text-subhead text-ink">
             Nothing here yet.
           </h2>
-          <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-3 max-w-sm text-caption text-ink-muted">
             When someone unlocks a wish and sends a reply, it will land here.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default async function RepliesPage() {
                   {reply.emoji}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm leading-relaxed text-ink">
+                  <p className="text-caption text-ink">
                     {reply.message}
                   </p>
                   <p className="mt-2 text-xs text-ink-muted">

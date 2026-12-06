@@ -20,11 +20,11 @@ export default function AboutPage() {
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
         About
       </p>
-      <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-3 text-section text-ink">
         Some things deserve more than a message.
       </h1>
 
-      <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-muted">
+      <div className="mt-8 space-y-6 text-body text-ink-muted">
         <p>
           Wishly is a small tool for making one thing, well: a private page for a
           person you care about. You write the words, add the photos, choose the
@@ -53,8 +53,8 @@ export default function AboutPage() {
       </div>
 
       <div className="mt-10 rounded-card border border-hairline bg-sand p-6">
-        <h2 className="font-serif text-2xl italic text-ink">Get in touch</h2>
-        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-muted">
+ <h2 className="text-card-title text-ink">Get in touch</h2>
+        <ul className="mt-3 space-y-2 text-caption text-ink-muted">
           <li>
             General questions:{" "}
             {contact ? (

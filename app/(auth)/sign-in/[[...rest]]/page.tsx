@@ -61,10 +61,10 @@ export default async function SignInPage({
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
             Developer sign-in
           </p>
-          <h1 className="mt-3 font-serif text-3xl italic text-ink">
+ <h1 className="mt-3 text-subhead text-ink">
             You&apos;re already in.
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-3 text-caption text-ink-muted">
             Auth is running in local bypass mode. Continue to the dashboard, or
             set
             <code className="mx-1 rounded bg-sand px-1.5 py-0.5 text-xs">
@@ -84,10 +84,10 @@ export default async function SignInPage({
     return (
       <AuthShell mode="sign-in">
         <div className="rounded-card border border-hairline bg-surface p-8 text-center shadow-soft">
-          <h1 className="font-serif text-3xl italic text-ink">
+ <h1 className="text-subhead text-ink">
             Sign-in isn&apos;t configured yet.
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-3 text-caption text-ink-muted">
             {!keyLooksValid
               ? "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is missing or invalid."
               : "CLERK_SECRET_KEY is missing."}{" "}

@@ -61,10 +61,10 @@ export default function LandingPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Wish pages, unlocked
             </p>
-            <h1 className="mt-4 font-serif text-5xl italic leading-[1.03] text-ink sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 text-hero text-ink">
               {t("marketing.hero.title")}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink-muted">
+            <p className="mt-5 text-body text-ink-muted">
               {t("marketing.hero.subtitle")}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -149,10 +149,10 @@ export default function LandingPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
                 3D memory reels
               </p>
-              <h2 className="mt-3 max-w-xl font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+              <h2 className="mt-3 max-w-xl text-section text-ink">
                 Photos in, a little world out.
               </h2>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-muted">
+              <p className="mt-4 max-w-lg text-body text-ink-muted">
                 Add three to ten photos and Wishly builds an interactive 3D
                 scene and a silent 9:16 reel for Stories, Reels or WhatsApp.
                 Drag the preview to move through it — no other editor, no
@@ -183,7 +183,7 @@ export default function LandingPage() {
       <section className="border-y border-hairline bg-sand">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
           <Reveal>
-            <h2 className="max-w-2xl font-serif text-3xl italic leading-tight text-ink sm:text-4xl">
+            <h2 className="max-w-2xl text-section text-ink">
               Three steps, then it&apos;s theirs.
             </h2>
           </Reveal>
@@ -194,10 +194,10 @@ export default function LandingPage() {
                   <span className="text-xs font-semibold tracking-[0.12em] text-coral-strong">
                     {item.step}
                   </span>
-                  <h3 className="mt-3 text-base font-medium text-ink">
+                  <h3 className="mt-3 text-card-title text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-2 text-caption text-ink-muted">
                     {item.body}
                   </p>
                 </div>
@@ -213,16 +213,16 @@ export default function LandingPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Alone or with friends
             </p>
-            <h2 className="mt-3 font-serif text-3xl italic leading-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 text-section text-ink">
               One wish, everyone&apos;s memories.
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-muted">
+            <p className="mt-4 max-w-lg text-body text-ink-muted">
               Some wishes are better with a crowd. Turn a wish into a group
               page, send friends a contributor link, and they add a photo, a
               short video, a voice note or a message — no account needed.
               Nothing appears until you approve it.
             </p>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-muted">
+            <p className="mt-3 max-w-lg text-caption text-ink-muted">
               Approved memories become a memory wall inside the reveal, so the
               receiver opens one page holding everyone&apos;s words at once.
               Contributor links are available on wishes saved to an account.
@@ -257,7 +257,7 @@ export default function LandingPage() {
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-medium text-canvas">
                     {index + 1}
                   </span>
-                  <p className="pt-0.5 text-sm leading-relaxed text-ink-muted">
+                  <p className="pt-0.5 text-caption text-ink-muted">
                     {step}
                   </p>
                 </li>
@@ -273,10 +273,10 @@ export default function LandingPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Occasions
             </p>
-            <h2 className="mt-3 font-serif text-3xl italic leading-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 text-section text-ink">
               For every kind of day.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-muted">
+            <p className="mt-3 text-body text-ink-muted">
               From loud birthdays to the quiet days that need soft light and no
               confetti.
             </p>
@@ -295,10 +295,10 @@ export default function LandingPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
             Tone matters
           </p>
-          <h2 className="mt-3 font-serif text-3xl italic leading-tight text-ink sm:text-4xl">
+          <h2 className="mt-3 text-section text-ink">
             Not every occasion is loud.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-ink-muted">
+          <p className="mt-4 text-body text-ink-muted">
             Get well soon and remembrance pages use slow, calm motion — no
             confetti, no bright noise. Celebrations get the colors and the
             confetti. The page should feel like the moment, not like a template.
@@ -314,10 +314,10 @@ export default function LandingPage() {
 
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <Reveal className="rounded-[32px] bg-sand px-6 py-14 text-center sm:px-12">
-          <h2 className="mx-auto max-w-2xl font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+          <h2 className="mx-auto max-w-2xl text-section text-ink">
             Make the thing they keep.
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-4 max-w-lg text-body text-ink-muted">
             It takes a few minutes. It stays with them much longer.
           </p>
           <ButtonLink href="/create" size="lg" className="mt-8">

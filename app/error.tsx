@@ -20,10 +20,10 @@ export default function ErrorBoundary({
       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
         Wishly
       </p>
-      <h1 className="mt-3 font-serif text-4xl italic leading-tight text-ink">
+ <h1 className="mt-3 text-section text-ink">
         Something went sideways.
       </h1>
-      <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
+      <p className="mt-3 max-w-sm text-caption text-ink-muted">
         Nothing you wrote was lost — drafts save as you go. Try again, or head
         back to the dashboard.
       </p>

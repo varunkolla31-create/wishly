@@ -14,7 +14,7 @@ export function OccasionStep({
 }) {
   return (
     <div>
-      <h2 className="font-serif text-3xl italic leading-tight text-ink">
+ <h2 className="text-subhead text-ink">
         What are we celebrating?
       </h2>
       <p className="mt-2 text-sm text-ink-muted">

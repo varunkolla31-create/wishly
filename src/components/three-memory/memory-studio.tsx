@@ -66,10 +66,10 @@ export function MemoryStudio({ template }: { template: MemoryTemplate }) {
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
             3D memory studio
           </p>
-          <h1 className="mt-2 max-w-3xl font-serif text-4xl italic leading-tight text-ink sm:text-5xl">
+ <h1 className="mt-2 max-w-3xl text-section text-ink">
             {template.name}
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+          <p className="mt-3 max-w-2xl text-body text-ink-muted">
             {template.description}
           </p>
         </div>
@@ -89,7 +89,7 @@ export function MemoryStudio({ template }: { template: MemoryTemplate }) {
         <div className="space-y-5">
           <div className="rounded-card border border-hairline bg-surface p-5">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-medium text-ink">Photos</h2>
+              <h2 className="text-body font-semibold text-ink">Photos</h2>
               <span className="text-xs text-ink-muted">
                 {photos.length}/10 · at least 3
               </span>
@@ -122,7 +122,7 @@ export function MemoryStudio({ template }: { template: MemoryTemplate }) {
                 Reset samples
               </button>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-2 text-caption text-ink-muted">
               Photos stay in this browser until you export. Nothing is uploaded
               here.
             </p>

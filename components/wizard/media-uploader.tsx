@@ -261,7 +261,7 @@ export function MediaUploader({
     <div className="space-y-5">
       <div>
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-sm font-medium text-ink">Photos</h3>
+          <h3 className="text-body font-semibold text-ink">Photos</h3>
           <span className="text-xs text-ink-muted">Up to 10MB each</span>
         </div>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -291,7 +291,7 @@ export function MediaUploader({
 
       <div>
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-sm font-medium text-ink">Short video</h3>
+          <h3 className="text-body font-semibold text-ink">Short video</h3>
           <span className="text-xs text-ink-muted">60 seconds, 100MB</span>
         </div>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -321,7 +321,7 @@ export function MediaUploader({
 
       <div>
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-sm font-medium text-ink">
+          <h3 className="text-body font-semibold text-ink">
             Record a personal voice note
           </h3>
           <span className="text-xs text-ink-muted">Up to 60 seconds</span>

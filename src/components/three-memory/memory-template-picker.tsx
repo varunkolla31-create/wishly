@@ -35,8 +35,8 @@ export function MemoryTemplatePicker({
     <div>
       <div className="flex items-baseline justify-between gap-3">
         <div>
-          <h3 className="text-sm font-medium text-ink">3D memory reel</h3>
-          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+          <h3 className="text-body font-semibold text-ink">3D memory reel</h3>
+          <p className="mt-1 text-caption text-ink-muted">
             Made for {category.replaceAll("-", " ")}. Tap a reel to add your
             photos and videos. On desktop, double-click or press Continue to
             select it and move on.
@@ -60,7 +60,7 @@ export function MemoryTemplatePicker({
                 aria-pressed={active}
                 title="Select this reel"
                 className={cn(
-                  "block w-full rounded-card p-1 text-left transition",
+                  "block w-full rounded-none p-1 text-left transition",
                   active
                     ? "bg-canvas ring-2 ring-coral"
                     : "hover:bg-hover focus-visible:bg-hover",

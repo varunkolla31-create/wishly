@@ -240,10 +240,10 @@ export function YouTubeMusicPicker({
             <Music2 aria-hidden="true" className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className="font-serif text-xl italic leading-tight text-ink">
+ <h3 className="text-card-title text-ink">
               The soundtrack
             </h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-0.5 text-caption text-ink-muted">
               One song plays while they read. Search by name, or paste a link.
             </p>
           </div>
@@ -377,7 +377,7 @@ export function YouTubeMusicPicker({
         </div>
 
         {query.trim().length === 0 ? (
-          <p className="rounded-media border border-hairline bg-surface px-4 py-3 text-sm leading-relaxed text-ink-muted">
+          <p className="rounded-media border border-hairline bg-surface px-4 py-3 text-caption text-ink-muted">
             Search for a song by name, or paste a link below. Just the one
             they&apos;ll hear.
           </p>
